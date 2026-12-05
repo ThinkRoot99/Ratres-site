@@ -165,20 +165,18 @@ def footer(lang, key):
     n = 0 if lang == "en" else 1
     me = PAGES[key][n]
     if lang == "en":
-        links = [(rel(me, PAGES["docs"][0]), "Docs"), (rel(me, PAGES["news"][0]), "News"), (rel(me, PAGES["privacy"][0]), "Privacy"),
-                 (REPO, "Source code"), (f"mailto:{EMAIL}", EMAIL), (rel(me, FEEDS["en"]), "RSS")]
-        sign = "Built by Claude AI, tested by ThinkRoot. A <a href=\"https://thinkopen.ro/\">ThinkOpen</a> project."
-        legal = "Ratres is free software, released under the GPL-3.0-or-later licence."
+        links = [(rel(me, PAGES["docs"][0]), "Docs"), (rel(me, PAGES["news"][0]), "News"), (f"mailto:{EMAIL}", "Contact"),
+                 (rel(me, PAGES["privacy"][0]), "Privacy"), (REPO, "Source code"), (rel(me, FEEDS["en"]), "RSS")]
+        proiect, legal = "A <a href=\"https://thinkopen.ro/\">ThinkOpen</a> project.", "Ratres is free software, released under the GPL-3.0-or-later licence."
     else:
-        links = [(rel(me, PAGES["docs"][1]), "Documentație"), (rel(me, PAGES["news"][1]), "Știri"), (rel(me, PAGES["privacy"][1]), "Confidențialitate"),
-                 (REPO, "Codul sursă"), (f"mailto:{EMAIL}", EMAIL), (rel(me, FEEDS["ro"]), "RSS")]
-        sign = "Construit de Claude AI, testat de ThinkRoot. Un proiect <a href=\"https://thinkopen.ro/\">ThinkOpen</a>."
-        legal = "Ratres este un program liber, sub licența GPL-3.0-or-later."
+        links = [(rel(me, PAGES["docs"][1]), "Documentație"), (rel(me, PAGES["news"][1]), "Știri"), (f"mailto:{EMAIL}", "Contact"),
+                 (rel(me, PAGES["privacy"][1]), "Confidențialitate"), (REPO, "Codul sursă"), (rel(me, FEEDS["ro"]), "RSS")]
+        proiect, legal = "Un proiect <a href=\"https://thinkopen.ro/\">ThinkOpen</a>.", "Ratres este un program liber, sub licența GPL-3.0-or-later."
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in links)
     return f'''<footer>
   <div class="w">
     <nav aria-label="{"Footer" if lang == "en" else "Subsol"}">{nav}</nav>
-    <p>{sign}</p>
+    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Ratres · {proiect}</p>
     <p>{legal}</p>
   </div>
 </footer>

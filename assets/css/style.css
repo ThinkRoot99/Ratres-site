@@ -125,6 +125,7 @@ footer nav a { color: var(--t); text-decoration: none; opacity: .85; }
 footer nav a:hover { opacity: 1; color: var(--t); }
 footer p { margin: 4px 0; }
 footer p a { color: var(--st); }
+.copyleft { display: inline-block; transform: scaleX(-1); } /* un „©” oglindit, merge cu orice font */
 
 @media (max-width: 900px) {
   .al-tau, .rand { grid-template-columns: 1fr; gap: 36px; }
