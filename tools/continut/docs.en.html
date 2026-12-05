@@ -1,0 +1,121 @@
+<h1>Ratres documentation</h1>
+<p class="lead">Everything Ratres does, on one page: installing it, adding your things, finding them again, and where your list is kept.</p>
+
+<nav class="cuprins" aria-label="Contents"><strong>Contents</strong>
+<ol>
+  <li><a href="#install">Installing</a></li>
+  <li><a href="#first-steps">First steps</a></li>
+  <li><a href="#details">An item's details</a></li>
+  <li><a href="#sidebar">Categories and locations</a></li>
+  <li><a href="#search">Searching</a></li>
+  <li><a href="#pictures">Pictures</a></li>
+  <li><a href="#deleting">Deleting and Undo</a></li>
+  <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+  <li><a href="#data">Your data</a></li>
+  <li><a href="#uninstall">Uninstalling</a></li>
+  <li><a href="#help">Help</a></li>
+</ol></nav>
+
+<h2 id="install">Installing</h2>
+<p>Ratres comes as a Flatpak, from the signed <a href="https://flatpak.thinkopen.ro/">ThinkOpen Flatpak repository</a>, and as an AppImage, on the <a href="{RELEASES}">releases page</a>. Both run on Debian 13, Ubuntu 24.04 and Linux Mint 22 or newer, Fedora, openSUSE Leap 16, Arch and other distributions at least as recent.</p>
+
+<h3>Flatpak (recommended)</h3>
+<p>Flatpak must be installed and Flathub added: the GNOME runtime Ratres runs on comes from there. Most distributions have both; on Debian, run <code>sudo apt install flatpak</code> and follow <a href="https://flathub.org/setup">flathub.org/setup</a>.</p>
+<p>For you only, without a password:</p>
+<pre><code>flatpak install --user {FLATPAKREF}</code></pre>
+<p>For all users of the computer, with your administrator password:</p>
+<pre><code>flatpak install {FLATPAKREF}</code></pre>
+<p>The ThinkOpen repository is added by itself, as <code>thinkopen</code>, if you do not have it already. Where GNOME Software or Discover is installed, opening the <a href="{FLATPAKREF}">install file</a> and pressing Install does the same. Updates arrive by themselves, with your other apps, or with <code>flatpak update</code>.</p>
+<p>The repository is signed with the "ThinkOpen Flatpak" key, fingerprint <code>53B6 167D BD79 B812 2F37 B488 6B01 D464 E5B9 BC0B</code>, which is already in the install file.</p>
+
+<h3>AppImage</h3>
+<p>The AppImage carries everything it needs; nothing else has to be installed.</p>
+<ol>
+  <li>Download <code>Ratres-{VER}-x86_64.AppImage</code> from the <a href="{RELEASES}">releases page</a> and put it where you want to keep it, for example in <code>~/Applications</code>.</li>
+  <li>Make it executable: right-click it, Properties, Permissions, allow running it as a program; or in a terminal: <code>chmod +x Ratres-{VER}-x86_64.AppImage</code>.</li>
+  <li>Double-click it, or run <code>./Ratres-{VER}-x86_64.AppImage</code>.</li>
+</ol>
+<p>At every start, Ratres adds itself to the applications menu; if you move the file, the menu entry follows it. For a new version, download it, start it once and delete the old file. Gear Lever and AppImageUpdate can also update it.</p>
+
+<h2 id="first-steps">First steps</h2>
+<p>The window has three columns. On the left, the categories and locations; in the middle, the list of items; on the right, the details of the item you selected.</p>
+<ol>
+  <li>Press <strong>+</strong> in the top left corner, or <kbd>Ctrl</kbd>+<kbd>N</kbd>. A new item appears, with its name ready to be typed. If a category or a location is open on the left, the new item already has it.</li>
+  <li>Write its name, then fill in what you know: category, location, quantity. You can leave anything empty and come back later.</li>
+  <li>That is all: there is no Save button. Every change is saved as soon as you make it.</li>
+</ol>
+
+<h2 id="details">An item's details</h2>
+<table>
+  <thead><tr><th>Field</th><th>What it is for</th></tr></thead>
+  <tbody>
+    <tr><td>Name</td><td>What the item is: "Samsung 870 EVO 1 TB SSD", "HDMI cable, 2 m".</td></tr>
+    <tr><td>Category</td><td>The big group: Components, Cables, Tools.</td></tr>
+    <tr><td>Subcategory</td><td>A smaller group inside it: SSDs, Memory, USB. Optional.</td></tr>
+    <tr><td>Location</td><td>Where it is: a box, a shelf, a drawer. Use the same name every time, so all the items in one place gather together.</td></tr>
+    <tr><td>Quantity</td><td>How many you have, with <strong>−</strong> and <strong>+</strong>. It shows in the list as "× 4" when it is more than one.</td></tr>
+    <tr><td>State</td><td>New, used, broken, to repair or to sell. It shows in the list as a coloured label.</td></tr>
+    <tr><td>Tags</td><td>Extra words to find it by, separated by commas: "sata, 1tb".</td></tr>
+    <tr><td>Notes</td><td>Anything else: what is wrong with it, who lent it to you, which cable goes with it.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sidebar">Categories and locations</h2>
+<p>The left column shows <strong>All items</strong>, then every category with its subcategories, then every location, each with the number of items in it. Click one to see only those items. <strong>No category</strong> gathers the items you have not sorted yet.</p>
+<p>Categories, subcategories and locations are not set up anywhere: they appear as soon as an item uses them, and disappear when no item uses them any more.</p>
+
+<h2 id="search">Searching</h2>
+<p>Press <kbd>Ctrl</kbd>+<kbd>F</kbd>, or click the search box at the top, and type. The list narrows as you type and looks in names, locations, categories, tags and notes at once.</p>
+<ul>
+  <li>Capital letters and diacritics do not matter: "sertar" also finds "Sertăraș".</li>
+  <li>Several words must all match, in any order: "ssd box 1" shows the SSDs in Box 1.</li>
+  <li><kbd>Enter</kbd> opens the first result; <kbd>Esc</kbd> clears the search.</li>
+</ul>
+
+<h2 id="pictures">Pictures</h2>
+<p>Every item can have a picture. Press <strong>Choose a picture…</strong> on the item's card, or drop an image file onto the picture area. Ratres copies the picture into its own folder, so it stays even if you move or delete the original. The bin button next to it removes the picture.</p>
+
+<h2 id="deleting">Deleting and Undo</h2>
+<p>Select an item in the list and press <kbd>Delete</kbd>, or press <strong>Delete item</strong> at the bottom of its card. A message with <strong>Undo</strong> appears at the bottom of the window; press it, or <kbd>Ctrl</kbd>+<kbd>Z</kbd>, and the item comes back exactly as it was.</p>
+
+<h2 id="shortcuts">Keyboard shortcuts</h2>
+<p>You can also see them in the app at any time: press <kbd>Ctrl</kbd>+<kbd>?</kbd> or open <strong>☰ → Keyboard shortcuts</strong>.</p>
+<table>
+  <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>A new item.</td></tr>
+    <tr><td><kbd>F2</kbd></td><td>Edit the selected item, starting with its name.</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Back to the list.</td></tr>
+    <tr><td><kbd>Delete</kbd></td><td>Delete the selected item (in the list).</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo the deletion.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Search.</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Open the first result of a search.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd></td><td>Go to the first nine categories.</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Move through the list.</td></tr>
+    <tr><td><kbd>F10</kbd></td><td>Open the main menu.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>?</kbd></td><td>Show all the shortcuts.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="data">Your data</h2>
+<p>Ratres keeps everything in one folder, <code>~/.ratres</code>, the same for the Flatpak and the AppImage:</p>
+<ul>
+  <li><code>products.json</code>: every item, saved after each change. A new file replaces the old one only when it is complete, so an interrupted save never leaves you with half a list.</li>
+  <li><code>products.json.bak</code>: the previous version, used by itself if the main file is ever damaged.</li>
+  <li><code>images/</code>: the pictures of your items.</li>
+</ul>
+<p>To back up your list, or to take it to another computer, copy the whole <code>~/.ratres</code> folder. Ratres never sends anything over the internet.</p>
+<p><strong>Coming from RootStock?</strong> Close Ratres, copy your old <code>products.json</code> and the <code>images</code> folder next to it into <code>~/.ratres</code>, and start Ratres again. The old list loads as it is; the box of each item becomes its location.</p>
+
+<h2 id="uninstall">Uninstalling</h2>
+<p>Uninstalling removes the app, not your list: it stays in <code>~/.ratres</code> until you delete that folder yourself.</p>
+<p><strong>Flatpak:</strong></p>
+<pre><code>flatpak uninstall io.github.ThinkRoot99.Ratres
+flatpak uninstall --unused</code></pre>
+<p><strong>AppImage:</strong> delete the <code>.AppImage</code> file, then its menu entry and icons:</p>
+<pre><code>rm ~/.local/share/applications/io.github.ThinkRoot99.Ratres.desktop
+rm ~/.local/share/icons/hicolor/scalable/apps/io.github.ThinkRoot99.Ratres.svg
+rm ~/.local/share/icons/hicolor/symbolic/apps/io.github.ThinkRoot99.Ratres-symbolic.svg</code></pre>
+
+<h2 id="help">Help</h2>
+<p>Found something that does not work, or have an idea? Open an issue on <a href="{REPO}/issues">GitHub</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>

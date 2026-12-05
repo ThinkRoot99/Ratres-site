@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ratres.thinkopen.ro/sitemap.xml

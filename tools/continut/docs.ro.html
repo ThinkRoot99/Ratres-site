@@ -1,0 +1,121 @@
+<h1>Documentația Ratres</h1>
+<p class="lead">Tot ce face Ratres, pe o singură pagină: instalarea, adăugarea lucrurilor, găsirea lor și locul în care stă lista ta.</p>
+
+<nav class="cuprins" aria-label="Cuprins"><strong>Cuprins</strong>
+<ol>
+  <li><a href="#instalare">Instalarea</a></li>
+  <li><a href="#primii-pasi">Primii pași</a></li>
+  <li><a href="#detalii">Detaliile unui lucru</a></li>
+  <li><a href="#bara-laterala">Categorii și locații</a></li>
+  <li><a href="#cautare">Căutarea</a></li>
+  <li><a href="#poze">Pozele</a></li>
+  <li><a href="#stergere">Ștergerea și Anularea</a></li>
+  <li><a href="#scurtaturi">Scurtături de taste</a></li>
+  <li><a href="#date">Datele tale</a></li>
+  <li><a href="#dezinstalare">Dezinstalarea</a></li>
+  <li><a href="#ajutor">Ajutor</a></li>
+</ol></nav>
+
+<h2 id="instalare">Instalarea</h2>
+<p>Ratres vine ca Flatpak, din <a href="https://flatpak.thinkopen.ro/">depozitul Flatpak ThinkOpen</a>, semnat, și ca AppImage, pe <a href="{RELEASES}">pagina versiunilor</a>. Amândouă merg pe Debian 13, Ubuntu 24.04 și Linux Mint 22 sau mai noi, Fedora, openSUSE Leap 16, Arch și alte distribuții cel puțin la fel de noi.</p>
+
+<h3>Flatpak (recomandat)</h3>
+<p>Flatpak trebuie să fie instalat, cu Flathub adăugat: de acolo vine GNOME, pe care rulează Ratres. Majoritatea distribuțiilor le au pe amândouă; pe Debian scrii <code>sudo apt install flatpak</code> și urmezi pașii de pe <a href="https://flathub.org/setup">flathub.org/setup</a>.</p>
+<p>Doar pentru tine, fără parolă:</p>
+<pre><code>flatpak install --user {FLATPAKREF}</code></pre>
+<p>Pentru toți utilizatorii calculatorului, cu parola de administrator:</p>
+<pre><code>flatpak install {FLATPAKREF}</code></pre>
+<p>Depozitul ThinkOpen se adaugă singur, cu numele <code>thinkopen</code>, dacă nu-l ai deja. Unde e instalat GNOME Software sau Discover, deschizi <a href="{FLATPAKREF}">fișierul de instalare</a> și apeși Instalează. Actualizările vin singure, odată cu celelalte aplicații, sau cu <code>flatpak update</code>.</p>
+<p>Depozitul e semnat cu cheia „ThinkOpen Flatpak”, amprenta <code>53B6 167D BD79 B812 2F37 B488 6B01 D464 E5B9 BC0B</code>, care e deja în fișierul de instalare.</p>
+
+<h3>AppImage</h3>
+<p>AppImage-ul are tot ce-i trebuie; nu mai trebuie instalat nimic.</p>
+<ol>
+  <li>Descarci <code>Ratres-{VER}-x86_64.AppImage</code> de pe <a href="{RELEASES}">pagina versiunilor</a> și îl pui unde vrei să-l ții, de exemplu în <code>~/Aplicații</code>.</li>
+  <li>Îl faci executabil: clic dreapta, Proprietăți, Permisiuni, permite rularea ca program; sau în terminal: <code>chmod +x Ratres-{VER}-x86_64.AppImage</code>.</li>
+  <li>Dublu clic pe el, sau <code>./Ratres-{VER}-x86_64.AppImage</code>.</li>
+</ol>
+<p>La fiecare pornire, Ratres se adaugă în meniul de aplicații; dacă muți fișierul, lansatorul îl urmează. Pentru o versiune nouă, o descarci, o pornești o dată și ștergi fișierul vechi. Gear Lever și AppImageUpdate îl pot actualiza și ele.</p>
+
+<h2 id="primii-pasi">Primii pași</h2>
+<p>Fereastra are trei coloane. În stânga, categoriile și locațiile; în mijloc, lista lucrurilor; în dreapta, detaliile lucrului ales.</p>
+<ol>
+  <li>Apeși <strong>+</strong> din colțul din stânga sus, sau <kbd>Ctrl</kbd>+<kbd>N</kbd>. Apare un lucru nou, cu numele gata de scris. Dacă în stânga e deschisă o categorie sau o locație, lucrul nou o are deja.</li>
+  <li>Îi scrii numele, apoi completezi ce știi: categoria, locația, cantitatea. Poți lăsa orice gol și reveni mai târziu.</li>
+  <li>Atât: nu există buton de salvare. Fiecare schimbare se salvează imediat.</li>
+</ol>
+
+<h2 id="detalii">Detaliile unui lucru</h2>
+<table>
+  <thead><tr><th>Câmpul</th><th>La ce folosește</th></tr></thead>
+  <tbody>
+    <tr><td>Nume</td><td>Ce este lucrul: „SSD Samsung 870 EVO 1 TB”, „Cablu HDMI 2 m”.</td></tr>
+    <tr><td>Categorie</td><td>Grupul mare: Componente, Cabluri, Scule.</td></tr>
+    <tr><td>Subcategorie</td><td>Un grup mai mic în interiorul ei: SSD-uri, Memorie RAM, USB. Nu e obligatorie.</td></tr>
+    <tr><td>Locație</td><td>Unde stă: o cutie, un raft, un sertar. Scrie de fiecare dată același nume, ca toate lucrurile dintr-un loc să se adune împreună.</td></tr>
+    <tr><td>Cantitate</td><td>Câte ai, cu <strong>−</strong> și <strong>+</strong>. În listă apare „× 4” când sunt mai multe.</td></tr>
+    <tr><td>Stare</td><td>Nou, folosit, defect, de reparat sau de vândut. În listă apare ca o etichetă colorată.</td></tr>
+    <tr><td>Etichete</td><td>Cuvinte în plus după care să-l găsești, despărțite prin virgulă: „sata, 1tb”.</td></tr>
+    <tr><td>Note</td><td>Orice altceva: ce are, cine ți l-a împrumutat, ce cablu merge cu el.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="bara-laterala">Categorii și locații</h2>
+<p>Coloana din stânga arată <strong>Toate</strong>, apoi fiecare categorie cu subcategoriile ei, apoi fiecare locație, fiecare cu numărul lucrurilor din ea. Un clic arată doar lucrurile acelea. <strong>Fără categorie</strong> adună lucrurile pe care nu le-ai așezat încă.</p>
+<p>Categoriile, subcategoriile și locațiile nu se pregătesc nicăieri: apar de îndată ce un lucru le folosește și dispar când niciun lucru nu le mai folosește.</p>
+
+<h2 id="cautare">Căutarea</h2>
+<p>Apeși <kbd>Ctrl</kbd>+<kbd>F</kbd> sau dai clic în căsuța de căutare de sus și scrii. Lista se strânge pe măsură ce scrii și caută deodată în nume, locații, categorii, etichete și note.</p>
+<ul>
+  <li>Literele mari și diacriticele nu contează: „sertar” găsește și „Sertăraș”.</li>
+  <li>Mai multe cuvinte trebuie să se potrivească toate, în orice ordine: „ssd cutia 1” arată SSD-urile din Cutia 1.</li>
+  <li><kbd>Enter</kbd> deschide primul rezultat; <kbd>Esc</kbd> golește căutarea.</li>
+</ul>
+
+<h2 id="poze">Pozele</h2>
+<p>Fiecare lucru poate avea o poză. Apeși <strong>Alege o poză…</strong> pe fișa lucrului sau tragi un fișier cu o imagine peste locul pozei. Ratres copiază poza în dosarul lui, așa că rămâne chiar dacă muți sau ștergi originalul. Butonul cu coșul de lângă ea scoate poza.</p>
+
+<h2 id="stergere">Ștergerea și Anularea</h2>
+<p>Alegi un lucru din listă și apeși <kbd>Delete</kbd>, sau apeși <strong>Șterge lucrul</strong> jos pe fișa lui. În partea de jos a ferestrei apare un mesaj cu <strong>Anulează</strong>; îl apeși, sau <kbd>Ctrl</kbd>+<kbd>Z</kbd>, și lucrul se întoarce exact cum era.</p>
+
+<h2 id="scurtaturi">Scurtături de taste</h2>
+<p>Le găsești oricând și în aplicație: apasă <kbd>Ctrl</kbd>+<kbd>?</kbd> sau deschide <strong>☰ → Scurtături de taste</strong>.</p>
+<table>
+  <thead><tr><th>Tastele</th><th>Ce fac</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Un lucru nou.</td></tr>
+    <tr><td><kbd>F2</kbd></td><td>Editezi lucrul ales, începând cu numele.</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Înapoi în listă.</td></tr>
+    <tr><td><kbd>Delete</kbd></td><td>Șterge lucrul ales (din listă).</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Anulează ștergerea.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Caută.</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Deschide primul rezultat al căutării.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd></td><td>Mergi la primele nouă categorii.</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Te miști prin listă.</td></tr>
+    <tr><td><kbd>F10</kbd></td><td>Deschide meniul principal.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>?</kbd></td><td>Arată toate scurtăturile.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="date">Datele tale</h2>
+<p>Ratres ține totul într-un singur dosar, <code>~/.ratres</code>, același pentru Flatpak și AppImage:</p>
+<ul>
+  <li><code>products.json</code>: fiecare lucru, salvat după fiecare schimbare. Un fișier nou îl înlocuiește pe cel vechi doar când e complet, așa că o salvare întreruptă nu te lasă niciodată cu jumătate de listă.</li>
+  <li><code>products.json.bak</code>: versiunea de dinainte, folosită singură dacă fișierul principal s-ar strica vreodată.</li>
+  <li><code>images/</code>: pozele lucrurilor tale.</li>
+</ul>
+<p>Ca să faci o copie de siguranță sau să-ți muți lista pe alt calculator, copiezi tot dosarul <code>~/.ratres</code>. Ratres nu trimite niciodată nimic pe internet.</p>
+<p><strong>Vii de la RootStock?</strong> Închizi Ratres, copiezi vechiul <code>products.json</code> și dosarul <code>images</code> de lângă el în <code>~/.ratres</code> și pornești din nou Ratres. Lista veche se încarcă așa cum e; cutia fiecărui lucru devine locația lui.</p>
+
+<h2 id="dezinstalare">Dezinstalarea</h2>
+<p>Dezinstalarea scoate aplicația, nu lista ta: ea rămâne în <code>~/.ratres</code> până ștergi tu dosarul.</p>
+<p><strong>Flatpak:</strong></p>
+<pre><code>flatpak uninstall io.github.ThinkRoot99.Ratres
+flatpak uninstall --unused</code></pre>
+<p><strong>AppImage:</strong> ștergi fișierul <code>.AppImage</code>, apoi lansatorul din meniu și iconițele:</p>
+<pre><code>rm ~/.local/share/applications/io.github.ThinkRoot99.Ratres.desktop
+rm ~/.local/share/icons/hicolor/scalable/apps/io.github.ThinkRoot99.Ratres.svg
+rm ~/.local/share/icons/hicolor/symbolic/apps/io.github.ThinkRoot99.Ratres-symbolic.svg</code></pre>
+
+<h2 id="ajutor">Ajutor</h2>
+<p>Ai găsit ceva care nu merge sau ai o idee? Deschide o problemă pe <a href="{REPO}/issues">GitHub</a> sau scrie la <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>

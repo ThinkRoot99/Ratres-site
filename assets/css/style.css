@@ -1,0 +1,136 @@
+/* Ratres: hârtie caldă, lemnul și fața verde-albastră a sertarului din iconiță, eticheta galbenă. */
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --fond: #f7f1e8; --fond-2: #efe5d6; --card: #fffdf9; --linie: #e4d6c2;
+  --text: #1d1b18; --stins: #5f584f;
+  --teal: #257a70; --teal-2: #1d655d; --pe-teal: #fff;
+  --lemn: #b0743a; --lemn-inchis: #6b4220; --eticheta: #f2c14e;
+  --umbra: 0 24px 60px rgba(107, 66, 32, .22);
+  --raza: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #1b1916; --fond-2: #23201c; --card: #26231f; --linie: #3a342d;
+    --text: #f1ebe2; --stins: #b3a999;
+    --teal: #4fb8a9; --teal-2: #6fcabd; --pe-teal: #0f2623;
+    --umbra: 0 24px 60px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--text); font: 17px/1.6 "Inter", system-ui, sans-serif; }
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--teal-2); }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: .9em; }
+code { background: var(--fond-2); padding: .1em .35em; border-radius: 5px; }
+pre { background: var(--card); border: 1px solid var(--linie); border-radius: 10px; padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+kbd { font: 600 .85em/1 "Inter", system-ui, sans-serif; background: var(--card); border: 1px solid var(--linie); border-bottom-width: 3px; border-radius: 6px; padding: .2em .45em; white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--eticheta); outline-offset: 2px; border-radius: 4px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+.sari { position: absolute; left: -9999px; }
+.sari:focus { left: 12px; top: 12px; background: var(--card); padding: 8px 12px; z-index: 10; }
+
+/* Antetul */
+header.top .wrap { display: flex; align-items: center; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 20px; color: var(--text); text-decoration: none; margin-right: auto; }
+.brand:hover { color: var(--text); }
+header.top nav { display: flex; gap: 22px; }
+header.top nav a, .limba { color: var(--text); text-decoration: none; opacity: .8; font-size: 15px; }
+header.top nav a:hover, .limba:hover { opacity: 1; color: var(--text); }
+header.top nav a[aria-current="page"] { opacity: 1; font-weight: 650; box-shadow: 0 2px 0 var(--eticheta); }
+
+/* Butoanele */
+.buton { display: inline-block; padding: 13px 22px; border-radius: 10px; font-weight: 650; text-decoration: none; background: var(--teal); color: var(--pe-teal); border: 0; font-size: 16px; }
+.buton:hover { background: var(--teal-2); color: var(--pe-teal); }
+.buton.al2 { background: transparent; color: var(--teal); box-shadow: inset 0 0 0 2px var(--teal); }
+.buton.al2:hover { background: var(--fond-2); color: var(--teal-2); }
+.butoane { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.mic { font-size: 14px; color: var(--stins); }
+
+/* Începutul primei pagini: textul la stânga, captura iese din marginea dreaptă */
+.erou { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 56px; align-items: center; padding: 36px 0 64px max(28px, calc((100% - 1160px) / 2 + 28px)); overflow: hidden; }
+.erou h1 { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -.025em; margin: 0 0 20px; }
+.erou h1 em { font-style: normal; color: var(--teal); }
+.erou .lead { font-size: 20px; color: var(--stins); margin: 0 0 28px; max-width: 32ch; }
+.erou .cadru { border-radius: var(--raza) 0 0 var(--raza); overflow: hidden; box-shadow: var(--umbra); border: 1px solid var(--linie); border-right: 0; }
+.erou .cadru img { display: block; width: 100%; }
+
+.trei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding: 52px 0 60px; border-top: 1px solid var(--linie); }
+.trei h3, .eticheta::before { margin: 0; }
+.trei h3 { font-size: 19px; margin: 0 0 8px; }
+.trei h3::before, .eticheta::before { content: ""; display: block; width: 28px; height: 8px; border-radius: 3px; background: var(--eticheta); margin-bottom: 14px; }
+.trei p { margin: 0; color: var(--stins); }
+
+/* Secțiunile primei pagini */
+.sectiune { padding: 64px 0; border-top: 1px solid var(--linie); }
+.sectiune h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 14px; }
+.sectiune > .wrap > p.intro { font-size: 19px; color: var(--stins); max-width: 60ch; margin: 0 0 32px; }
+.doua { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; align-items: center; }
+.doua.sus { align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.doua.invers { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.doua.invers > :first-child { order: 2; }
+.doua ul { padding: 0; margin: 0; list-style: none; }
+.doua li { padding: 10px 0 10px 30px; position: relative; border-bottom: 1px solid var(--linie); }
+.doua li:last-child { border-bottom: 0; }
+.doua li::before { content: ""; position: absolute; left: 0; top: 19px; width: 14px; height: 6px; border-radius: 2px; background: var(--eticheta); }
+.poza { border-radius: var(--raza); overflow: hidden; box-shadow: var(--umbra); border: 1px solid var(--linie); }
+.poza img { display: block; width: 100%; }
+
+.instalare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.card { background: var(--card); border: 1px solid var(--linie); border-radius: var(--raza); padding: 26px 28px; }
+.card h3 { margin: 0 0 6px; font-size: 21px; }
+.card p { color: var(--stins); margin: 0 0 14px; }
+.card pre { margin: 0 0 14px; font-size: 13.5px; white-space: pre-wrap; word-break: break-all; }
+.card .eticheta-mica { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--eticheta); color: #2a1d06; padding: 3px 8px; border-radius: 5px; margin-bottom: 10px; }
+
+/* Paginile cu text (documentația, știrile) */
+.pagina { max-width: 780px; padding: 28px 28px 72px; margin: 0 auto; }
+.pagina h1 { font-size: clamp(34px, 4.4vw, 46px); line-height: 1.1; letter-spacing: -.02em; margin: 10px 0 14px; }
+.pagina .lead { font-size: 19px; color: var(--stins); margin: 0 0 30px; }
+.pagina h2 { font-size: 26px; margin: 46px 0 10px; letter-spacing: -.01em; scroll-margin-top: 16px; }
+.pagina h3 { font-size: 19px; margin: 28px 0 6px; }
+.pagina table { width: 100%; border-collapse: collapse; margin: 10px 0 20px; font-size: 16px; }
+.pagina th, .pagina td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--linie); vertical-align: top; }
+.pagina th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--stins); }
+.pagina td:first-child { white-space: nowrap; width: 1%; }
+.pagina figure { margin: 22px 0; }
+.pagina figcaption { font-size: 14px; color: var(--stins); margin-top: 8px; }
+.cuprins { background: var(--card); border: 1px solid var(--linie); border-radius: 12px; padding: 16px 22px; margin: 0 0 20px; }
+.cuprins ol { margin: 6px 0 0; padding-left: 20px; columns: 2; }
+.data { font-size: 15px; color: var(--stins); }
+.stiri { list-style: none; padding: 0; }
+.stiri li { padding: 20px 0; border-bottom: 1px solid var(--linie); }
+.stiri a { font-size: 21px; font-weight: 650; text-decoration: none; }
+.stiri p { margin: 6px 0 0; color: var(--stins); }
+
+/* Subsolul */
+footer { border-top: 1px solid var(--linie); padding: 34px 0 46px; font-size: 15px; color: var(--stins); }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; }
+footer nav a { color: var(--text); text-decoration: none; opacity: .85; }
+footer p { margin: 4px 0; }
+
+@media (max-width: 900px) {
+  .erou { grid-template-columns: 1fr; margin: 0; padding: 20px 28px 48px; gap: 32px; }
+  .erou .cadru { border-radius: var(--raza); border-right: 1px solid var(--linie); }
+  .trei, .instalare { grid-template-columns: 1fr; gap: 24px; }
+  .doua, .doua.invers { grid-template-columns: 1fr; gap: 28px; }
+  .doua.invers > :first-child { order: 0; }
+  .cuprins ol { columns: 1; }
+}
+@media (max-width: 560px) {
+  header.top .wrap { gap: 14px; flex-wrap: wrap; }
+  header.top nav { gap: 14px; }
+  .wrap { padding: 0 20px; }
+  .erou { padding: 12px 20px 40px; }
+  .erou .lead { font-size: 18px; }
+  .pagina { padding: 16px 20px 56px; }
+  .pagina td:first-child { white-space: normal; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
