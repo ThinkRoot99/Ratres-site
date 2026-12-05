@@ -52,6 +52,8 @@
   <li><a href="#pictures">Pictures</a></li>
   <li><a href="#deleting">Deleting and Undo</a></li>
   <li><a href="#printing">Printing</a></li>
+  <li><a href="#tidy">Tidying up the list</a></li>
+  <li><a href="#labels">Box labels with a QR code</a></li>
   <li><a href="#import-export">Import and export</a></li>
   <li><a href="#shortcuts">Keyboard shortcuts</a></li>
   <li><a href="#data">Your data</a></li>
@@ -126,6 +128,24 @@
 <h2 id="printing">Printing</h2>
 <p>Press <kbd>Ctrl</kbd>+<kbd>P</kbd> or open <strong>☰ → Print the list…</strong>. What the list shows is printed: every item, a category, a location or the results of a search. On paper, the items are grouped by location, in alphabetical order, with the category, the state and the quantity, so you know what is in each box, shelf or drawer.</p>
 <p>In the print window you can also choose <strong>Print to File</strong>, to keep the list as a PDF.</p>
+
+<h2 id="tidy">Tidying up the list</h2>
+<p><strong>☰ → Tidy up the list…</strong> looks for two things and shows them to you, so you decide:</p>
+<ul>
+  <li><strong>Locations that look the same.</strong> A typo makes a new location: "Bxo 2" next to "Box 2", or "Box 2" next to "Box 02". With <strong>Merge</strong>, the items in the location with fewer items move to the other one. Locations with different numbers, such as "Box 1" and "Box 2", are never offered.</li>
+  <li><strong>Suggested categories</strong> for items without a category. Ratres learns from your items that already have one: if all your SSDs are under "Components › SSDs", a new SSD gets the same suggestion. A new list, with nothing to learn from, gets suggestions from common hardware words. <strong>Apply</strong> accepts one, <strong>Apply all</strong> accepts them all.</li>
+</ul>
+<p>After each change, the message at the bottom has <strong>Undo</strong>.</p>
+<p><strong>Renaming a location:</strong> right-click it on the left and choose <strong>Rename the location…</strong>, or select it and open <strong>☰ → Rename the selected location…</strong>. Every item in it moves to the new name. If you type the name of a location that already exists, the two are merged.</p>
+
+<h2 id="labels">Box labels with a QR code</h2>
+<p><strong>☰ → Print box labels…</strong> prints one label for each location, eight on an A4 page, with dotted lines to cut along. If a location is selected on the left, or you right-click it and choose <strong>Print its label…</strong>, only its label is printed.</p>
+<p>Each label has the location's name in large type, a QR code and, next to it, the same summary in plain text: what kinds of items are inside and how many pieces, from the most to the fewest. For example:</p>
+<pre><code>Box 2
+Memory (12)
+Routers (1)
+Switches (1)</code></pre>
+<p>Any phone camera reads the code, without an app and without the internet: it shows just the text above. Items are counted by subcategory (or by category, when they have no subcategory); items without a category go under "Other". When you put things in a box or take them out, print its label again.</p>
 
 <h2 id="import-export">Import and export</h2>
 <p>From the <strong>☰</strong> menu you can save your list to a file or bring in a list from a file. Ratres works with three kinds of files:</p>
