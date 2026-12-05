@@ -1,0 +1,13 @@
+<!-- titlu: Ratres 0.2.1: "box 2" means Box 2 -->
+<!-- rezumat: The whole name of a location finds only what is in it, without "2 TB" or "250 GB". -->
+<p>The first fix, a few hours after the first version: searching by location now does exactly what you would expect.</p>
+<figure class="ingusta"><img src="{A}assets/img/en/cauta-locatie-719.webp" srcset="{A}assets/img/en/cauta-locatie-359.webp 359w, {A}assets/img/en/cauta-locatie-719.webp 719w" sizes="(max-width: 820px) 100vw, 460px" width="719" height="788" alt="Searching for box 2 shows only the five items in Box 2" loading="lazy"></figure>
+<h2>What changed</h2>
+<ul>
+  <li><strong>"box 2" means Box 2.</strong> When you type the whole name of a location, Ratres shows only what is in it. Before, the "2" also matched "2 TB", "250 GB" or "2 m", so items from other boxes showed up too.</li>
+  <li><strong>It combines with other words:</strong> "ram box 2" shows only the memory in Box 2, in whatever order you type the words.</li>
+  <li><strong>Locations of a single word</strong>, such as "Drawer", are searched like any other word, so "drawer" still finds items with that word in their name in other boxes.</li>
+  <li><strong>English quotation marks in English:</strong> the search title and the message after deleting an item used Romanian quotes in English too.</li>
+</ul>
+<h2>Updating</h2>
+<p>If you have Ratres from the ThinkOpen Flatpak repository, the new version arrives by itself, with your other apps, or with <code>flatpak update</code>. The new AppImage is on the <a href="{RELEASES}">releases page</a>. Your list in <code>~/.ratres</code> is left untouched.</p>

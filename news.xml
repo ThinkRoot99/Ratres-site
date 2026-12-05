@@ -2,6 +2,8 @@
 <rss version="2.0"><channel>
   <title>Ratres news</title><link>https://ratres.thinkopen.ro/news.html</link>
   <description>New versions of Ratres and what changed in them.</description><language>en</language>
+  <item><title>Ratres 0.2.1: &quot;box 2&quot; means Box 2</title><link>https://ratres.thinkopen.ro/news/ratres-0-2-1.html</link><guid>https://ratres.thinkopen.ro/news/ratres-0-2-1.html</guid>
+    <pubDate>Sat, 05 Dec 2026 08:00:00 +0200</pubDate><description>The whole name of a location finds only what is in it, without &quot;2 TB&quot; or &quot;250 GB&quot;.</description></item>
   <item><title>Ratres 0.2.0: the first public version</title><link>https://ratres.thinkopen.ro/news/ratres-0-2-0.html</link><guid>https://ratres.thinkopen.ro/news/ratres-0-2-0.html</guid>
     <pubDate>Sat, 05 Dec 2026 08:00:00 +0200</pubDate><description>A new window, search that ignores diacritics, Undo, the whole app from the keyboard, Romanian and English, and packages for Flatpak and AppImage.</description></item>
 </channel></rss>

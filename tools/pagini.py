@@ -15,7 +15,7 @@ C = os.path.join(SITE, "tools", "continut")
 SITE_URL = "https://ratres.thinkopen.ro"
 EMAIL = "ratres@thinkopen.ro"
 # Versiunea publicată (de schimbat la fiecare versiune nouă) și adresele pachetelor.
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 REPO = "https://github.com/ThinkRoot99/Ratres"
 RELEASES = f"{REPO}/releases/latest"
 APPIMAGE = f"{REPO}/releases/download/v{VERSION}/Ratres-{VERSION}-x86_64.AppImage"

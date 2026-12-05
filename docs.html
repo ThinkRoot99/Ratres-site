@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/it-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/it-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=4313c9e260">
+<link rel="stylesheet" href="assets/css/style.css?v=bd52baffef">
 <script src="assets/js/main.js?v=b618db83d2" defer></script>
 </head>
 <body>
@@ -72,9 +72,9 @@
 <h3>AppImage</h3>
 <p>The AppImage carries everything it needs; nothing else has to be installed.</p>
 <ol>
-  <li>Download <code>Ratres-0.2.0-x86_64.AppImage</code> from the <a href="https://github.com/ThinkRoot99/Ratres/releases/latest">releases page</a> and put it where you want to keep it, for example in <code>~/Applications</code>.</li>
-  <li>Make it executable: right-click it, Properties, Permissions, allow running it as a program; or in a terminal: <code>chmod +x Ratres-0.2.0-x86_64.AppImage</code>.</li>
-  <li>Double-click it, or run <code>./Ratres-0.2.0-x86_64.AppImage</code>.</li>
+  <li>Download <code>Ratres-0.2.1-x86_64.AppImage</code> from the <a href="https://github.com/ThinkRoot99/Ratres/releases/latest">releases page</a> and put it where you want to keep it, for example in <code>~/Applications</code>.</li>
+  <li>Make it executable: right-click it, Properties, Permissions, allow running it as a program; or in a terminal: <code>chmod +x Ratres-0.2.1-x86_64.AppImage</code>.</li>
+  <li>Double-click it, or run <code>./Ratres-0.2.1-x86_64.AppImage</code>.</li>
 </ol>
 <p>At every start, Ratres adds itself to the applications menu; if you move the file, the menu entry follows it. For a new version, download it, start it once and delete the old file. Gear Lever and AppImageUpdate can also update it.</p>
 
@@ -110,7 +110,8 @@
 <ul>
   <li>Capital letters and diacritics do not matter: "sertar" also finds "Sertăraș".</li>
   <li>Several words must all match, in any order: "ddr4 laptop" finds only the laptop memory, not the desktop one.</li>
-  <li>To see everything in a box, do not search for it: click it on the left, under Locations.</li>
+  <li>The whole name of a location means that location: "box 2" shows everything in Box 2, and "ram box 2" only the memory in it, not what has "2 TB" or "250 GB" in its name. Locations of a single word, such as "Drawer", are searched like any other word.</li>
+  <li>You can also see everything in a location by clicking it on the left, under Locations.</li>
   <li><kbd>Enter</kbd> opens the first result; <kbd>Esc</kbd> clears the search.</li>
 </ul>
 

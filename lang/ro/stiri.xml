@@ -2,6 +2,8 @@
 <rss version="2.0"><channel>
   <title>Știri Ratres</title><link>https://ratres.thinkopen.ro/lang/ro/stiri.html</link>
   <description>Versiunile noi ale lui Ratres și ce s-a schimbat în ele.</description><language>ro</language>
+  <item><title>Ratres 0.2.1: „cutia 2” înseamnă Cutia 2</title><link>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-2-1.html</link><guid>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-2-1.html</guid>
+    <pubDate>Sat, 05 Dec 2026 08:00:00 +0200</pubDate><description>Numele întreg al unei locații găsește doar ce e în ea, fără „2 TB” sau „250 GB”.</description></item>
   <item><title>Ratres 0.2.0: prima versiune publică</title><link>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-2-0.html</link><guid>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-2-0.html</guid>
     <pubDate>Sat, 05 Dec 2026 08:00:00 +0200</pubDate><description>O fereastră nouă, căutare cu sau fără diacritice, Anulare, toată aplicația din tastatură, română și engleză, și pachete Flatpak și AppImage.</description></item>
 </channel></rss>

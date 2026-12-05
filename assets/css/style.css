@@ -102,6 +102,7 @@ header.sus nav a[aria-current="page"] { color: var(--t); box-shadow: 0 2px 0 var
 .pagina th { font: 500 12px/1.4 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--galben); }
 .pagina td:first-child { white-space: nowrap; width: 1%; color: var(--t); font-weight: 600; }
 .pagina figure { margin: 28px 0; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 1px var(--linie); }
+.pagina figure.ingusta { max-width: 460px; margin-left: auto; margin-right: auto; }
 .cuprins { background: var(--f2); border: 1px solid var(--linie); border-radius: 16px; padding: 18px 24px; margin: 0 0 12px; }
 .cuprins strong { font: 500 12px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--galben); }
 .cuprins ol { margin: 12px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
