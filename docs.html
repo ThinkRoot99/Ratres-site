@@ -51,6 +51,8 @@
   <li><a href="#search">Searching</a></li>
   <li><a href="#pictures">Pictures</a></li>
   <li><a href="#deleting">Deleting and Undo</a></li>
+  <li><a href="#printing">Printing</a></li>
+  <li><a href="#import-export">Import and export</a></li>
   <li><a href="#shortcuts">Keyboard shortcuts</a></li>
   <li><a href="#data">Your data</a></li>
   <li><a href="#uninstall">Uninstalling</a></li>
@@ -121,6 +123,100 @@
 <h2 id="deleting">Deleting and Undo</h2>
 <p>Select an item in the list and press <kbd>Delete</kbd>, or press <strong>Delete item</strong> at the bottom of its card. A message with <strong>Undo</strong> appears at the bottom of the window; press it, or <kbd>Ctrl</kbd>+<kbd>Z</kbd>, and the item comes back exactly as it was.</p>
 
+<h2 id="printing">Printing</h2>
+<p>Press <kbd>Ctrl</kbd>+<kbd>P</kbd> or open <strong>☰ → Print the list…</strong>. What the list shows is printed: every item, a category, a location or the results of a search. On paper, the items are grouped by location, in alphabetical order, with the category, the state and the quantity, so you know what is in each box, shelf or drawer.</p>
+<p>In the print window you can also choose <strong>Print to File</strong>, to keep the list as a PDF.</p>
+
+<h2 id="import-export">Import and export</h2>
+<p>From the <strong>☰</strong> menu you can save your list to a file or bring in a list from a file. Ratres works with three kinds of files:</p>
+<table>
+  <thead><tr><th>File</th><th>Export</th><th>Import</th><th>Pictures</th></tr></thead>
+  <tbody>
+    <tr><td><code>.zip</code> archive</td><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><td><code>.csv</code> spreadsheet</td><td>yes</td><td>yes</td><td>no</td></tr>
+    <tr><td><code>products.json</code> list</td><td>inside the archive</td><td>yes</td><td>yes, from the <code>images</code> folder next to it</td></tr>
+  </tbody>
+</table>
+<p>When you import and already have items, Ratres asks whether to <strong>add</strong> the ones from the file to your list or to <strong>replace</strong> your list with them. Either way, the message at the bottom has <strong>Undo</strong>, which brings back the list you had before. The file you import from is not changed.</p>
+
+<h3>The archive (.zip)</h3>
+<p><strong>☰ → Export the list, with pictures…</strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) makes an archive, such as <code>ratres-2026-12-05.zip</code>, with the whole list and the pictures it uses. It is the best backup and the simplest way to move your list to another computer: import it there with <strong>☰ → Import a list…</strong> (<kbd>Ctrl</kbd>+<kbd>O</kbd>).</p>
+<p>It is an ordinary archive that any archive program opens. Inside it has:</p>
+<pre><code>ratres-2026-12-05.zip
+├── products.json      the list
+└── images/            the pictures the list uses
+    ├── ssd.png
+    └── hdd.jpg</code></pre>
+<p>Ratres writes the archive without compression, because the pictures are already compressed. If you unpack it and remake it with another program that compresses it, Ratres can no longer read it. In that case, import the <code>products.json</code> from the unpacked folder: the pictures are taken from the <code>images</code> folder next to it.</p>
+
+<h3 id="csv">The spreadsheet (.csv)</h3>
+<p><strong>☰ → Export as a spreadsheet (CSV)…</strong> saves the whole list as a table, ordered by location, for LibreOffice Calc, Excel or Google Sheets. The spreadsheet has no pictures.</p>
+<p>You can import this spreadsheet back, after changing it, or a spreadsheet of your own. It only has to follow a few rules:</p>
+<ul>
+  <li><strong>The first row has the column names.</strong> Ratres recognises the columns by name, in English or Romanian, with or without accents, in upper or lower case.</li>
+  <li><strong>The order of the columns does not matter</strong>, and the ones Ratres does not know (such as "Price") are left out.</li>
+  <li><strong>Only the "Name" column is required.</strong> Rows without a name are skipped.</li>
+  <li><strong>The separator</strong> can be a comma, a semicolon or a tab; Ratres finds it by itself. A text that contains the separator goes between straight double quotes: <code>"HDMI cable, 2 m"</code>.</li>
+  <li>The file is saved as <strong>UTF-8</strong>, so accented letters survive. In LibreOffice: <strong>Save As → Text CSV</strong>, with the Unicode (UTF-8) character set.</li>
+</ul>
+<table>
+  <thead><tr><th>Column</th><th>Also recognised as</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td>Name</td><td>Item, Nume, Lucru</td><td>The item's name. Required.</td></tr>
+    <tr><td>Category</td><td>Categorie</td><td>For example "Components".</td></tr>
+    <tr><td>Subcategory</td><td>Subcategorie</td><td>For example "SSDs".</td></tr>
+    <tr><td>Location</td><td>Box, Place, Locație</td><td>The box, shelf or drawer.</td></tr>
+    <tr><td>Quantity</td><td>Qty, Count, Cantitate</td><td>A whole number; empty or wrong means 1.</td></tr>
+    <tr><td>State</td><td>Status, Condition, Stare</td><td>New, Used, Broken, To repair, To sell (or the Romanian names). Anything else stays not set.</td></tr>
+    <tr><td>Tags</td><td>Etichete</td><td>Separated by commas: <code>"sata, 2.5"</code>.</td></tr>
+    <tr><td>Notes</td><td>Comments, Note</td><td>Any text, on several lines too, between quotes.</td></tr>
+  </tbody>
+</table>
+<p>A minimal spreadsheet, made by hand:</p>
+<pre><code>Name,Location
+Samsung 870 EVO 1 TB SSD,Box 1
+"HDMI cable, 2 m",Box 3</code></pre>
+<p>A full spreadsheet, like the one Ratres exports:</p>
+<pre><code>"Name","Category","Subcategory","Location","Quantity","State","Tags","Notes"
+"Samsung 870 EVO 1 TB SSD","Components","SSDs","Box 1",2,"New","sata, 2.5",""
+"HDMI cable, 2 m","Cables","HDMI","Box 3",4,"Used","","One has a loose plug."</code></pre>
+
+<h3 id="json">The list (products.json)</h3>
+<p><code>products.json</code> is the file in which Ratres keeps its list, in <code>~/.ratres</code> and in the archive. You can import it directly: it is the way for a list from RootStock or a list made by another program. The pictures are taken from the <code>images</code> folder next to the file; a missing picture is skipped without stopping the import.</p>
+<p>The file is a JSON list of objects, one for each item:</p>
+<pre><code>[
+  {
+    "produs": "Samsung 870 EVO 1 TB SSD",
+    "cutie": "Box 1",
+    "categorie": "Components",
+    "subcategorie": "SSDs",
+    "cantitate": 2,
+    "stare": "nou",
+    "tag_uri": ["sata", "2.5"],
+    "note": "",
+    "cale_imagine": "images/ssd.png"
+  },
+  {
+    "produs": "HDMI cable, 2 m",
+    "cutie": "Box 3"
+  }
+]</code></pre>
+<p>The field names are the Romanian ones from RootStock, so old lists load without any change:</p>
+<table>
+  <thead><tr><th>Field</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>produs</code></td><td>The item's name. The only required field.</td></tr>
+    <tr><td><code>cutie</code></td><td>The location. Optional.</td></tr>
+    <tr><td><code>categorie</code>, <code>subcategorie</code></td><td>The category and subcategory, as text. Optional.</td></tr>
+    <tr><td><code>cantitate</code></td><td>The quantity, a whole number; 1 if missing.</td></tr>
+    <tr><td><code>stare</code></td><td>The state: one of <code>nou</code> (new), <code>folosit</code> (used), <code>defect</code> (broken), <code>de-reparat</code> (to repair), <code>de-vandut</code> (to sell). Optional.</td></tr>
+    <tr><td><code>tag_uri</code></td><td>The tags, as a list: <code>["sata", "2.5"]</code>. Optional.</td></tr>
+    <tr><td><code>note</code></td><td>The notes, as text. Optional.</td></tr>
+    <tr><td><code>cale_imagine</code></td><td>The picture, as <code>"images/name.jpg"</code>, or <code>null</code>. Optional.</td></tr>
+  </tbody>
+</table>
+<p>The <code>id</code> field in files written by Ratres does not matter on import: every imported item gets a new number.</p>
+
 <h2 id="shortcuts">Keyboard shortcuts</h2>
 <p>You can also see them in the app at any time: press <kbd>Ctrl</kbd>+<kbd>?</kbd> or open <strong>☰ → Keyboard shortcuts</strong>.</p>
 <table>
@@ -132,6 +228,9 @@
     <tr><td><kbd>Delete</kbd></td><td>Delete the selected item (in the list).</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo the deletion.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Search.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Print what the list shows.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Import a list.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Export the list, with pictures.</td></tr>
     <tr><td><kbd>Enter</kbd></td><td>Open the first result of a search.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd></td><td>Go to the first nine categories.</td></tr>
     <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Move through the list.</td></tr>
@@ -148,7 +247,7 @@
   <li><code>images/</code>: the pictures of your items.</li>
 </ul>
 <p>To back up your list, or to take it to another computer, copy the whole <code>~/.ratres</code> folder. Ratres never sends anything over the internet: your list is yours alone.</p>
-<p><strong>Coming from RootStock?</strong> Close Ratres, copy your old <code>products.json</code> and the <code>images</code> folder next to it into <code>~/.ratres</code>, and start Ratres again. The old list loads as it is; the box of each item becomes its location.</p>
+<p><strong>Coming from RootStock?</strong> Open <strong>☰ → Import a list…</strong> and choose your old <code>products.json</code>; the pictures are taken from the <code>images</code> folder next to it. The box of each item becomes its location. Details under <a href="#json">The list (products.json)</a>.</p>
 
 <h2 id="uninstall">Uninstalling</h2>
 <p>Uninstalling removes the app, not your list: it stays in <code>~/.ratres</code> until you delete that folder yourself.</p>

@@ -51,6 +51,8 @@
   <li><a href="#cautare">Căutarea</a></li>
   <li><a href="#poze">Pozele</a></li>
   <li><a href="#stergere">Ștergerea și Anularea</a></li>
+  <li><a href="#tiparire">Tipărirea</a></li>
+  <li><a href="#import-export">Importul și exportul</a></li>
   <li><a href="#scurtaturi">Scurtături de taste</a></li>
   <li><a href="#date">Datele tale</a></li>
   <li><a href="#dezinstalare">Dezinstalarea</a></li>
@@ -121,6 +123,100 @@
 <h2 id="stergere">Ștergerea și Anularea</h2>
 <p>Alegi un lucru din listă și apeși <kbd>Delete</kbd>, sau apeși <strong>Șterge lucrul</strong> jos pe fișa lui. În partea de jos a ferestrei apare un mesaj cu <strong>Anulează</strong>; îl apeși, sau <kbd>Ctrl</kbd>+<kbd>Z</kbd>, și lucrul se întoarce exact cum era.</p>
 
+<h2 id="tiparire">Tipărirea</h2>
+<p>Apeși <kbd>Ctrl</kbd>+<kbd>P</kbd> sau deschizi <strong>☰ → Tipărește lista…</strong>. Se tipărește ce se vede în listă: toate lucrurile, o categorie, o locație sau rezultatele unei căutări. Pe hârtie, lucrurile sunt grupate pe locații, în ordine alfabetică, cu categoria, starea și numărul de bucăți, ca să știi ce e în fiecare cutie, raft sau sertar.</p>
+<p>Din fereastra de tipărire poți alege și <strong>Tipărește în fișier</strong>, ca să păstrezi lista ca PDF.</p>
+
+<h2 id="import-export">Importul și exportul</h2>
+<p>Din meniul <strong>☰</strong> îți poți salva lista într-un fișier sau poți aduce o listă dintr-un fișier. Ratres lucrează cu trei feluri de fișiere:</p>
+<table>
+  <thead><tr><th>Fișierul</th><th>Export</th><th>Import</th><th>Pozele</th></tr></thead>
+  <tbody>
+    <tr><td>Arhivă <code>.zip</code></td><td>da</td><td>da</td><td>da</td></tr>
+    <tr><td>Tabel <code>.csv</code></td><td>da</td><td>da</td><td>nu</td></tr>
+    <tr><td>Listă <code>products.json</code></td><td>în arhivă</td><td>da</td><td>da, din dosarul <code>images</code> de lângă el</td></tr>
+  </tbody>
+</table>
+<p>La import, dacă ai deja lucruri, Ratres te întreabă dacă le <strong>adaugi</strong> pe cele din fișier la lista ta sau dacă <strong>înlocuiești</strong> lista cu ele. Oricum ai alege, mesajul de jos are <strong>Anulează</strong>, care îți aduce înapoi lista de dinainte. Fișierul din care imporți nu se schimbă.</p>
+
+<h3>Arhiva (.zip)</h3>
+<p><strong>☰ → Exportă lista, cu pozele…</strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) face o arhivă, de exemplu <code>ratres-2026-12-05.zip</code>, cu toată lista și cu pozele folosite. E cea mai bună copie de siguranță și calea cea mai simplă de a-ți muta lista pe alt calculator: o imporți acolo cu <strong>☰ → Importă o listă…</strong> (<kbd>Ctrl</kbd>+<kbd>O</kbd>).</p>
+<p>E o arhivă obișnuită, pe care o deschide orice program de arhive. Înăuntru are:</p>
+<pre><code>ratres-2026-12-05.zip
+├── products.json      lista
+└── images/            pozele folosite în listă
+    ├── ssd.png
+    └── hdd.jpg</code></pre>
+<p>Ratres scrie arhiva fără compresie, pentru că pozele sunt deja comprimate. Dacă o dezarhivezi și o refaci cu alt program, care o comprimă, Ratres nu o mai poate citi. În cazul ăsta imporți <code>products.json</code> din dosarul dezarhivat: pozele se iau din dosarul <code>images</code> de lângă el.</p>
+
+<h3 id="csv">Tabelul (.csv)</h3>
+<p><strong>☰ → Exportă ca tabel (CSV)…</strong> salvează toată lista ca tabel, ordonată pe locații, pentru LibreOffice Calc, Excel sau Google Sheets. Tabelul nu are poze.</p>
+<p>Poți importa înapoi acest tabel, după ce l-ai schimbat, sau un tabel făcut de tine. Trebuie să respecte doar câteva reguli:</p>
+<ul>
+  <li><strong>Primul rând are numele coloanelor.</strong> Ratres recunoaște coloanele după nume, în română sau engleză, cu sau fără diacritice, cu litere mari sau mici.</li>
+  <li><strong>Ordinea coloanelor nu contează</strong>, iar cele pe care Ratres nu le cunoaște (de exemplu „Preț”) sunt lăsate deoparte.</li>
+  <li><strong>Doar coloana „Nume” e obligatorie.</strong> Rândurile fără nume se sar.</li>
+  <li><strong>Separatorul</strong> poate fi virgula, punctul și virgula (cum salvează LibreOffice în română) sau tab-ul; Ratres îl recunoaște singur. Un text care conține separatorul se pune între ghilimele drepte: <code>"Cablu HDMI, 2 m"</code>.</li>
+  <li>Fișierul e salvat ca <strong>UTF-8</strong>, ca să păstreze diacriticele. În LibreOffice: <strong>Salvează ca → Text CSV</strong>, cu setul de caractere Unicode (UTF-8).</li>
+</ul>
+<table>
+  <thead><tr><th>Coloana</th><th>Se recunoaște și ca</th><th>Ce conține</th></tr></thead>
+  <tbody>
+    <tr><td>Nume</td><td>Name, Lucru, Item, Denumire</td><td>Numele lucrului. Obligatorie.</td></tr>
+    <tr><td>Categorie</td><td>Category</td><td>De exemplu „Componente”.</td></tr>
+    <tr><td>Subcategorie</td><td>Subcategory</td><td>De exemplu „SSD-uri”.</td></tr>
+    <tr><td>Locație</td><td>Location, Cutie, Box</td><td>Cutia, raftul sau sertarul.</td></tr>
+    <tr><td>Cantitate</td><td>Quantity, Buc., Bucăți, Qty</td><td>Un număr întreg; gol sau greșit înseamnă 1.</td></tr>
+    <tr><td>Stare</td><td>State, Status</td><td>Nou, Folosit, Defect, De reparat, De vândut (sau New, Used, Broken, To repair, To sell). Altceva rămâne nespus.</td></tr>
+    <tr><td>Etichete</td><td>Tags</td><td>Despărțite prin virgulă: <code>"sata, 2.5"</code>.</td></tr>
+    <tr><td>Note</td><td>Notes, Observații</td><td>Orice text, și pe mai multe rânduri, între ghilimele.</td></tr>
+  </tbody>
+</table>
+<p>Un tabel minim, făcut de mână:</p>
+<pre><code>Nume;Locație
+SSD Samsung 870 EVO 1 TB;Cutia 1
+Cablu HDMI 2 m;Cutia 3</code></pre>
+<p>Un tabel complet, ca cel exportat de Ratres:</p>
+<pre><code>"Nume","Categorie","Subcategorie","Locație","Cantitate","Stare","Etichete","Note"
+"SSD Samsung 870 EVO 1 TB","Componente","SSD-uri","Cutia 1",2,"Nou","sata, 2.5",""
+"Cablu HDMI 2 m","Cabluri","HDMI","Cutia 3",4,"Folosit","","Unul are mufa slăbită."</code></pre>
+
+<h3 id="json">Lista (products.json)</h3>
+<p><code>products.json</code> e fișierul în care Ratres își ține lista, în <code>~/.ratres</code> și în arhivă. Îl poți importa direct: e calea pentru o listă din RootStock sau pentru o listă făcută de un alt program. Pozele se iau din dosarul <code>images</code> de lângă fișier; o poză care lipsește se sare, fără să oprească importul.</p>
+<p>Fișierul e o listă JSON de obiecte, câte unul pentru fiecare lucru:</p>
+<pre><code>[
+  {
+    "produs": "SSD Samsung 870 EVO 1 TB",
+    "cutie": "Cutia 1",
+    "categorie": "Componente",
+    "subcategorie": "SSD-uri",
+    "cantitate": 2,
+    "stare": "nou",
+    "tag_uri": ["sata", "2.5"],
+    "note": "",
+    "cale_imagine": "images/ssd.png"
+  },
+  {
+    "produs": "Cablu HDMI 2 m",
+    "cutie": "Cutia 3"
+  }
+]</code></pre>
+<p>Numele câmpurilor sunt cele din RootStock, ca listele vechi să se citească fără nicio schimbare:</p>
+<table>
+  <thead><tr><th>Câmpul</th><th>Ce conține</th></tr></thead>
+  <tbody>
+    <tr><td><code>produs</code></td><td>Numele lucrului. Singurul câmp obligatoriu.</td></tr>
+    <tr><td><code>cutie</code></td><td>Locația. Poate lipsi.</td></tr>
+    <tr><td><code>categorie</code>, <code>subcategorie</code></td><td>Text. Pot lipsi.</td></tr>
+    <tr><td><code>cantitate</code></td><td>Un număr întreg; dacă lipsește, 1.</td></tr>
+    <tr><td><code>stare</code></td><td>Una dintre <code>nou</code>, <code>folosit</code>, <code>defect</code>, <code>de-reparat</code>, <code>de-vandut</code>. Poate lipsi.</td></tr>
+    <tr><td><code>tag_uri</code></td><td>Etichetele, ca listă: <code>["sata", "2.5"]</code>. Poate lipsi.</td></tr>
+    <tr><td><code>note</code></td><td>Text. Poate lipsi.</td></tr>
+    <tr><td><code>cale_imagine</code></td><td>Poza, ca <code>"images/nume.jpg"</code>, sau <code>null</code>. Poate lipsi.</td></tr>
+  </tbody>
+</table>
+<p>Câmpul <code>id</code> din fișierele scrise de Ratres nu contează la import: fiecare lucru importat primește un număr nou.</p>
+
 <h2 id="scurtaturi">Scurtături de taste</h2>
 <p>Le găsești oricând și în aplicație: apasă <kbd>Ctrl</kbd>+<kbd>?</kbd> sau deschide <strong>☰ → Scurtături de taste</strong>.</p>
 <table>
@@ -132,6 +228,9 @@
     <tr><td><kbd>Delete</kbd></td><td>Șterge lucrul ales (din listă).</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Anulează ștergerea.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Caută.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Tipărește ce se vede în listă.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Importă o listă.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Exportă lista, cu pozele.</td></tr>
     <tr><td><kbd>Enter</kbd></td><td>Deschide primul rezultat al căutării.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd></td><td>Mergi la primele nouă categorii.</td></tr>
     <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Te miști prin listă.</td></tr>
@@ -148,7 +247,7 @@
   <li><code>images/</code>: pozele lucrurilor tale.</li>
 </ul>
 <p>Ca să faci o copie de siguranță sau să-ți muți lista pe alt calculator, copiezi tot dosarul <code>~/.ratres</code>. Ratres nu trimite niciodată nimic pe internet: lista ta e doar a ta.</p>
-<p><strong>Vii de la RootStock?</strong> Închizi Ratres, copiezi vechiul <code>products.json</code> și dosarul <code>images</code> de lângă el în <code>~/.ratres</code> și pornești din nou Ratres. Lista veche se încarcă așa cum e; cutia fiecărui lucru devine locația lui.</p>
+<p><strong>Vii de la RootStock?</strong> Deschizi <strong>☰ → Importă o listă…</strong> și alegi vechiul <code>products.json</code>; pozele se iau din dosarul <code>images</code> de lângă el. Cutia fiecărui lucru devine locația lui. Detalii la <a href="#json">Lista (products.json)</a>.</p>
 
 <h2 id="dezinstalare">Dezinstalarea</h2>
 <p>Dezinstalarea scoate aplicația, nu lista ta: ea rămâne în <code>~/.ratres</code> până ștergi tu dosarul.</p>
