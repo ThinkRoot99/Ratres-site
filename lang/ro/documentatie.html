@@ -12,8 +12,7 @@
 <link rel="alternate" type="application/rss+xml" title="Știri Ratres" href="stiri.xml">
 <link rel="icon" href="../../assets/img/ratres.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
-<meta name="theme-color" content="#f7f1e8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1916" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d1a19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ratres">
 <meta property="og:title" content="Documentație · Ratres">
@@ -24,17 +23,19 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ro_RO">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/style.css?v=ffe5229139">
+<link rel="preload" href="../../assets/fonts/it-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/it-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css?v=a7e4064e4a">
 <script src="../../assets/js/main.js?v=b618db83d2" defer></script>
 </head>
 <body>
 <a class="sari" href="#continut">Sari la conținut</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="../../assets/img/ratres.svg" alt="" width="34" height="34"> Ratres</a>
+<header class="sus">
+  <div class="w">
+    <a class="logo" href="./"><img src="../../assets/img/ratres.svg" alt="" width="32" height="32">Ratres</a>
     <nav aria-label="Principal"><a href="documentatie.html" aria-current="page">Documentație</a><a href="stiri.html">Știri</a></nav>
     <a class="limba" href="../../docs.html?lang=en" hreflang="en" lang="en">English</a>
+    <a class="pastila" href="./#instalare">Instalează</a>
   </div>
 </header>
 <main id="continut" class="pagina">
@@ -108,7 +109,8 @@
 <p>Apeși <kbd>Ctrl</kbd>+<kbd>F</kbd> sau dai clic în căsuța de căutare de sus și scrii. Lista se strânge pe măsură ce scrii și caută deodată în nume, locații, categorii, etichete și note.</p>
 <ul>
   <li>Literele mari și diacriticele nu contează: „sertar” găsește și „Sertăraș”.</li>
-  <li>Mai multe cuvinte trebuie să se potrivească toate, în orice ordine: „ssd cutia 1” arată SSD-urile din Cutia 1.</li>
+  <li>Mai multe cuvinte trebuie să se potrivească toate, în orice ordine: „ddr4 laptop” găsește doar memoria de laptop, nu și pe cea de calculator.</li>
+  <li>Ca să vezi tot ce e într-o cutie, n-o căuta: dă clic pe ea în stânga, la Locații.</li>
   <li><kbd>Enter</kbd> deschide primul rezultat; <kbd>Esc</kbd> golește căutarea.</li>
 </ul>
 
@@ -162,7 +164,7 @@ rm ~/.local/share/icons/hicolor/symbolic/apps/io.github.ThinkRoot99.Ratres-symbo
 
 </main>
 <footer>
-  <div class="wrap">
+  <div class="w">
     <nav aria-label="Subsol"><a href="documentatie.html">Documentație</a><a href="stiri.html">Știri</a><a href="confidentialitate.html">Confidențialitate</a><a href="https://github.com/ThinkRoot99/Ratres">Codul sursă</a><a href="mailto:ratres@thinkopen.ro">ratres@thinkopen.ro</a><a href="stiri.xml">RSS</a></nav>
     <p>Construit de Claude AI, testat de ThinkRoot. Un proiect <a href="https://thinkopen.ro/">ThinkOpen</a>.</p>
     <p>Ratres este un program liber, sub licența GPL-3.0-or-later.</p>

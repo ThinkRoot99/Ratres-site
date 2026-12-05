@@ -123,8 +123,7 @@ def head(lang, key, title, description):
 <link rel="alternate" type="application/rss+xml" title="{"Ratres news" if lang == "en" else "Știri Ratres"}" href="{rel(me, FEEDS[lang])}">
 <link rel="icon" href="{A}assets/img/ratres.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{A}assets/img/apple-touch-icon.png">
-<meta name="theme-color" content="#f7f1e8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1916" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d1a19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ratres">
 <meta property="og:title" content="{html.escape(title)}">
@@ -135,7 +134,8 @@ def head(lang, key, title, description):
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{"en_GB" if lang == "en" else "ro_RO"}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="{A}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{A}assets/fonts/it-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{A}assets/fonts/it-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{A}assets/css/style.css?v={amprenta("assets/css/style.css")}">
 <script src="{A}assets/js/main.js?v={amprenta("assets/js/main.js")}" defer></script>{ld}
 </head>'''
@@ -149,12 +149,14 @@ def header(lang, key):
     alta = rel(me, PAGES[key][m]) + ("?lang=en" if lang == "ro" else "")
     limba = ("ro", "Română") if lang == "en" else ("en", "English")
     sari = "Skip to content" if lang == "en" else "Sari la conținut"
+    instal = ("#install", "Install") if lang == "en" else ("#instalare", "Instalează")
     return f'''<a class="sari" href="#continut">{sari}</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="{rel(me, PAGES["home"][n])}"><img src="{root(me)}assets/img/ratres.svg" alt="" width="34" height="34"> Ratres</a>
+<header class="sus">
+  <div class="w">
+    <a class="logo" href="{rel(me, PAGES["home"][n])}"><img src="{root(me)}assets/img/ratres.svg" alt="" width="32" height="32">Ratres</a>
     <nav aria-label="{"Main" if lang == "en" else "Principal"}">{links}</nav>
     <a class="limba" href="{alta}" hreflang="{limba[0]}" lang="{limba[0]}">{limba[1]}</a>
+    <a class="pastila" href="{"" if key == "home" else rel(me, PAGES["home"][n])}{instal[0]}">{instal[1]}</a>
   </div>
 </header>'''
 
@@ -174,7 +176,7 @@ def footer(lang, key):
         legal = "Ratres este un program liber, sub licența GPL-3.0-or-later."
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in links)
     return f'''<footer>
-  <div class="wrap">
+  <div class="w">
     <nav aria-label="{"Footer" if lang == "en" else "Subsol"}">{nav}</nav>
     <p>{sign}</p>
     <p>{legal}</p>
@@ -217,7 +219,7 @@ def main():
             titlu, rezumat, corp = v[lang]
             key = "stire:" + s
             inapoi = ("← All news", "← Toate știrile")[n]
-            sus = f'<p><a href="{{L:news}}">{inapoi}</a></p>\n<h1>{titlu}</h1>\n<p class="data"><time datetime="{d}">{data_frumoasa(d, lang)}</time></p>\n'
+            sus = f'<p><a class="inapoi" href="{{L:news}}">{inapoi}</a></p>\n<p class="data"><time datetime="{d}">{data_frumoasa(d, lang)}</time></p>\n<h1>{titlu}</h1>\n'
             pagina(lang, key, sus + corp, f"{titlu} · Ratres", rezumat)
             items.append((d, s, titlu, rezumat))
         lista = "\n".join(f'<li><a href="{{L:stire:{s}}}">{t}</a><p><time datetime="{d}">{data_frumoasa(d, lang)}</time>. {r}</p></li>' for d, s, t, r in items)

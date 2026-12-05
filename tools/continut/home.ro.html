@@ -1,93 +1,73 @@
-<section class="erou">
-  <div>
-    <h1>Știi mereu în ce <em>cutie</em> e.</h1>
-    <p class="lead">Ratres ține lista lucrurilor tale, de la SSD-uri la șurubelnițe, și locul fiecăruia. Pe calculatorul tău, fără cont.</p>
-    <div class="butoane"><a class="buton" href="#instalare">Instalează Ratres</a><a class="buton al2" href="{APPIMAGE}">Descarcă AppImage</a></div>
-    <p class="mic">Gratuit și liber (GPL). Versiunea {VER}, pentru Linux.</p>
-  </div>
-  <div class="cadru"><picture><source media="(prefers-color-scheme: dark)" srcset="{A}assets/img/ro/lista-noapte-800.webp 800w, {A}assets/img/ro/lista-noapte-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw"><img src="{A}assets/img/ro/lista-1600.webp" srcset="{A}assets/img/ro/lista-800.webp 800w, {A}assets/img/ro/lista-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="1006" alt="Ratres: categoriile în stânga, lista lucrurilor în mijloc, detaliile celui ales în dreapta"></picture></div>
-</section>
-
-<div class="wrap">
-  <div class="trei">
-    <div><h3>Totul la vedere</h3><p>Categoriile și locațiile în stânga, fiecare cu numărul ei. Un clic și vezi ce e în Cutia 2.</p></div>
-    <div><h3>Scrii direct pe fișă</h3><p>Schimbi numele, cantitatea sau starea chiar acolo unde le vezi. Se salvează singur, fără buton.</p></div>
-    <div><h3>Găsești din două litere</h3><p>Căutarea merge fără diacritice și fără litere mari, pe mai multe cuvinte: „ssd cutia 1”.</p></div>
-  </div>
+<div class="w">
+  <section class="erou">
+    <div>
+      <h1>Tot ce ai.<br><span>Exact unde l-ai lăsat.</span></h1>
+      <p class="lead">Ratres e catalogul personal al lucrurilor tale. Fiecare piesă, cablu și sculă, cu poza, starea și cutia în care stă.</p>
+      <div class="butoane"><a class="btn p" href="#instalare">Instalează Ratres</a><a class="btn s" href="#cum-arata">Vezi cum arată</a></div>
+      <p class="nota">Gratuit și liber. Fără cont, fără reclame. Pentru Linux.</p>
+    </div>
+    <div aria-hidden="true">
+      <div class="vitrina">
+        <figure class="obiect"><img src="{A}assets/img/lucruri/ssd.webp" alt="" width="320" height="320"><figcaption class="mono">Cutia 1 · ×2</figcaption></figure>
+        <figure class="obiect"><img src="{A}assets/img/lucruri/ram.webp" alt="" width="320" height="320"><figcaption class="mono">Cutia 2 · ×4</figcaption></figure>
+        <figure class="obiect"><img src="{A}assets/img/lucruri/hdd.webp" alt="" width="320" height="320"><figcaption class="mono">Cutia 1 · ×3</figcaption></figure>
+        <figure class="obiect"><img src="{A}assets/img/lucruri/usbc.webp" alt="" width="320" height="320"><figcaption class="mono">Sertar · ×5</figcaption></figure>
+        <figure class="obiect"><img src="{A}assets/img/lucruri/gpu.webp" alt="" width="320" height="320"><figcaption class="mono">Raft · de reparat</figcaption></figure>
+        <figure class="obiect"><img src="{A}assets/img/lucruri/surubelnite.webp" alt="" width="320" height="320"><figcaption class="mono">Sertar · ×1</figcaption></figure>
+      </div>
+      <div class="raft"></div>
+    </div>
+  </section>
+  <div class="ecran" id="cum-arata"><img src="{A}assets/img/ro/fereastra-2000.webp" srcset="{A}assets/img/ro/fereastra-1000.webp 1000w, {A}assets/img/ro/fereastra-2000.webp 2000w" sizes="(max-width: 1100px) 100vw, 1040px" width="2000" height="1258" alt="Ratres: categoriile în stânga, lucrurile cu poze în mijloc, fișa unui hard disk în dreapta"></div>
 </div>
 
-<section class="sectiune">
-  <div class="wrap doua">
-    <div>
-      <h2>Căutarea gândește ca tine</h2>
-      <p>Scrii câteva litere și lista se strânge pe măsură ce scrii: nume, locații, categorii, etichete și note, toate deodată.</p>
-      <ul>
-        <li>Mai multe cuvinte trebuie să se potrivească toate, în orice ordine: „ddr4 cutia 2”.</li>
-        <li>Nu-ți trebuie diacritice sau litere mari.</li>
-        <li><kbd>Ctrl</kbd>+<kbd>F</kbd> pentru căutare, <kbd>Enter</kbd> pentru primul rezultat.</li>
-      </ul>
-    </div>
-    <div class="poza"><picture><source media="(prefers-color-scheme: dark)" srcset="{A}assets/img/ro/cauta-noapte-800.webp 800w, {A}assets/img/ro/cauta-noapte-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 55vw"><img src="{A}assets/img/ro/cauta-1600.webp" srcset="{A}assets/img/ro/cauta-800.webp 800w, {A}assets/img/ro/cauta-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 55vw" width="1600" height="1006" alt="Căutarea „ssd” arată cele trei SSD-uri și cutia în care stau" loading="lazy"></picture></div>
-  </div>
-</section>
-
-<section class="sectiune">
-  <div class="wrap doua invers">
-    <div>
-      <h2>Fiecare lucru, cu tot ce trebuie</h2>
-      <p>Fiecare lucru are detaliile care te ajută să-l găsești și să hotărăști ce faci cu el.</p>
-      <ul>
-        <li>Categorie și subcategorie: Componente › SSD-uri.</li>
-        <li>Locația: cutia, raftul sau sertarul în care stă.</li>
-        <li>Cantitatea, starea (nou, folosit, defect, de reparat, de vândut), etichete și note.</li>
-        <li>O poză, aleasă cu un buton sau trasă pe fișă.</li>
-      </ul>
-    </div>
-    <div class="poza"><img src="{A}assets/img/ro/lista-noapte-1600.webp" srcset="{A}assets/img/ro/lista-noapte-800.webp 800w, {A}assets/img/ro/lista-noapte-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 55vw" width="1600" height="1006" alt="Ratres noaptea, cu detaliile unui hard disk: categoria, locația, cantitatea și starea" loading="lazy"></div>
-  </div>
-</section>
-
-<section class="sectiune">
-  <div class="wrap doua sus">
-    <div>
-      <h2>Făcut pentru tastatură</h2>
-      <p>Totul se poate face fără mouse, iar o greșeală se anulează cu o tastă.</p>
-      <ul>
-        <li><kbd>Ctrl</kbd>+<kbd>N</kbd> lucru nou, <kbd>F2</kbd> editezi, <kbd>Esc</kbd> înapoi în listă.</li>
-        <li><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd> sari la o categorie.</li>
-        <li><kbd>Delete</kbd> șterge, <kbd>Ctrl</kbd>+<kbd>Z</kbd> îl aduce înapoi.</li>
-        <li><kbd>Ctrl</kbd>+<kbd>?</kbd> arată toate scurtăturile.</li>
-      </ul>
-    </div>
-    <div>
-      <h2>Lista rămâne a ta</h2>
-      <p>Fără cont, fără cloud, fără internet. Ratres ține totul într-un singur dosar din directorul tău, <code>~/.ratres</code>, salvat după fiecare schimbare și cu o copie de siguranță. Copiezi dosarul și ai luat totul cu tine.</p>
-      <p>În română și în engleză, după limba sistemului, ziua sau noaptea, după desktopul tău.</p>
+<section class="sect">
+  <div class="w">
+    <h2>Întrebările pe care nu ți le mai pui</h2>
+    <p class="intro">Trei momente în care un catalog bun își face datoria.</p>
+    <div class="intrebari">
+      <div class="q"><div class="txt"><h3>„Unde am pus SSD-urile?”</h3><p>Scrii trei litere și lista se strânge pe loc. Ratres caută în nume, cutii, categorii și note, fără diacritice.</p></div><div class="poza"><img src="{A}assets/img/ro/cauta-720.webp" srcset="{A}assets/img/ro/cauta-360.webp 360w, {A}assets/img/ro/cauta-720.webp 720w" sizes="(max-width: 900px) 90vw, 330px" width="720" height="544" alt="Căutarea „ssd” arată cele trei SSD-uri, toate în Cutia 1" loading="lazy"></div></div>
+      <div class="q"><div class="txt"><h3>„Ce e în Cutia 2?”</h3><p>Fiecare cutie, raft și sertar are lista lui. O deschizi fără s-o cobori de pe dulap.</p></div><div class="poza"><img src="{A}assets/img/ro/cutia-720.webp" srcset="{A}assets/img/ro/cutia-360.webp 360w, {A}assets/img/ro/cutia-720.webp 720w" sizes="(max-width: 900px) 90vw, 330px" width="720" height="810" alt="Cutia 2: memorii RAM, un router și un switch" loading="lazy"></div></div>
+      <div class="q"><div class="txt"><h3>„Îl mai păstrez?”</h3><p>Nou, folosit, defect, de reparat, de vândut: starea fiecărui lucru e la vedere, pe fișa lui.</p></div><div class="poza"><img src="{A}assets/img/ro/fisa-800.webp" srcset="{A}assets/img/ro/fisa-400.webp 400w, {A}assets/img/ro/fisa-800.webp 800w" sizes="(max-width: 900px) 90vw, 330px" width="800" height="1129" alt="Fișa unui hard disk: poza, numele, categoria, locația, cantitatea și starea" loading="lazy"></div></div>
     </div>
   </div>
 </section>
 
-<section class="sectiune" id="instalare">
-  <div class="wrap">
-    <h2>Instalează Ratres</h2>
-    <p class="intro">Ratres merge pe Debian 13, Ubuntu 24.04, Linux Mint 22, Fedora, openSUSE Leap 16, Arch și pe alte distribuții cel puțin la fel de noi.</p>
+<section class="sect">
+  <div class="w al-tau">
+    <div>
+      <h2>Catalogul tău nu e al nimănui altcuiva</h2>
+      <p class="intro">Totul stă pe calculatorul tău, într-un singur dosar, cu o copie de siguranță la fiecare salvare. Îl copiezi și ai luat totul cu tine.</p>
+    </div>
+    <ul>
+      <li><b class="mono">0 conturi</b><span>Îl deschizi și scrii. Nimic de creat, nimic de ținut minte.</span></li>
+      <li><b class="mono">0 internet</b><span>Nu trimite nimic nicăieri. Merge și în pivniță.</span></li>
+      <li><b class="mono">1 tastă</b><span>Ai șters din greșeală? <kbd>Ctrl</kbd>+<kbd>Z</kbd> și lucrul revine.</span></li>
+      <li><b class="mono">2 limbi</b><span>Română și engleză, zi și noapte, după sistemul tău.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="final" id="instalare">
+  <div class="w">
+    <h2>Fă ordine o singură dată.</h2>
+    <p class="intro">Apoi doar întrebi, iar Ratres îți spune.</p>
     <div class="instalare">
       <div class="card">
-        <span class="eticheta-mica">Recomandat</span>
+        <span class="eticheta">Recomandat</span>
         <h3>Flatpak</h3>
-        <p>Din depozitul semnat ThinkOpen, cu actualizări care vin singure. Deschizi fișierul de instalare în GNOME Software sau Discover, ori scrii în terminal:</p>
+        <p>Din depozitul semnat ThinkOpen. Versiunile noi vin singure, odată cu celelalte aplicații.</p>
         <pre><code>flatpak install --user {FLATPAKREF}</code></pre>
-        <div class="butoane"><a class="buton" href="{FLATPAKREF}">Deschide fișierul de instalare</a></div>
-        <p class="mic">Flatpak și Flathub trebuie să fie pregătite; majoritatea distribuțiilor le au pe amândouă. Mai multe în <a href="{L:docs}#instalare">documentație</a>.</p>
+        <a class="btn p" href="{FLATPAKREF}">Instalează Ratres</a>
       </div>
       <div class="card">
+        <span class="eticheta stinsa">Un singur fișier</span>
         <h3>AppImage</h3>
-        <p>Un singur fișier care are tot ce-i trebuie. Îl descarci, îl faci executabil și îl pornești; se adaugă singur în meniul de aplicații.</p>
-        <pre><code>chmod +x Ratres-{VER}-x86_64.AppImage
-./Ratres-{VER}-x86_64.AppImage</code></pre>
-        <div class="butoane"><a class="buton al2" href="{APPIMAGE}">Descarcă AppImage</a></div>
-        <p class="mic">Toate fișierele, inclusiv <code>ratres.flatpak</code>, sunt pe <a href="{RELEASES}">pagina versiunilor</a>.</p>
+        <p>Îl descarci, îl faci executabil și îl pornești. Se adaugă singur în meniul de aplicații.</p>
+        <pre><code>chmod +x Ratres-{VER}-x86_64.AppImage</code></pre>
+        <a class="btn s" href="{APPIMAGE}">Descarcă AppImage</a>
       </div>
     </div>
+    <p class="nota">Versiunea {VER}. Merge pe Debian 13, Ubuntu 24.04, Linux Mint 22, Fedora, openSUSE Leap 16, Arch și mai noi. Pașii, în <a href="{L:docs}#instalare">documentație</a>.</p>
   </div>
 </section>
