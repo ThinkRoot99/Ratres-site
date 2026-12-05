@@ -134,8 +134,8 @@ def head(lang, key, title, description):
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{"en_GB" if lang == "en" else "ro_RO"}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="{A}assets/fonts/it-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{A}assets/fonts/it-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{A}assets/fonts/rs-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{A}assets/fonts/fs-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{A}assets/css/style.css?v={amprenta("assets/css/style.css")}">
 <script src="{A}assets/js/main.js?v={amprenta("assets/js/main.js")}" defer></script>{ld}
 </head>'''

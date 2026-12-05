@@ -1,121 +1,166 @@
-/* Ratres, „Vitrina”: un raft bun într-o încăpere întunecată. Verde-albastru adânc (fața sertarului din iconiță),
-   eticheta galbenă și lemnul. Titlurile în Inter Tight, etichetele în JetBrains Mono. */
-@font-face { font-family: "Inter Tight"; src: url("../fonts/it-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Inter Tight"; src: url("../fonts/it-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Inter Tight"; src: url("../fonts/it-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jbm-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+/* Ratres, „Registru”: un catalog ținut ca la carte, pe verde-albastru adânc (fața sertarului din iconiță),
+   cu eticheta galbenă. Titlurile în Roboto Slab, textul în Fira Sans, etichetele în Google Sans Code,
+   titlurile mari de la întrebări și final în Saira, ca benzile de etichetat. */
+@font-face { font-family: "Roboto Slab"; src: url("../fonts/rs-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("../fonts/fs-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("../fonts/fs-600.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "GS Code"; src: url("../fonts/gc-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Saira"; src: url("../fonts/sa.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 
 :root {
-  --f: #0d1a19; --f2: #132523; --f3: #183230; --linie: #24403c;
-  --t: #f3efe7; --st: #a9bcb7;
-  --teal: #4fc2b2; --galben: #f2c14e; --pe-galben: #241a05; --lemn: #b0743a;
+  --f: #0d1a19; --f2: #12221f; --f3: #18302c; --linie: #24403c; --linie2: #3a5d57;
+  --t: #f1ede4; --st: #a3b6b1;
+  --teal: #4fc2b2; --galben: #f2c14e; --pe-galben: #241a05;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--f); }
-body { margin: 0; color: var(--t); font: 18px/1.6 "Inter Tight", system-ui, sans-serif;
-       background: radial-gradient(1200px 640px at 78% -80px, #1b3a36 0%, transparent 62%), var(--f); }
+body { margin: 0; background: var(--f); color: var(--t); font: 18px/1.6 "Fira Sans", system-ui, sans-serif; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--teal); text-underline-offset: 3px; }
 a:hover { color: #7fd8cc; }
-.mono, code, pre, kbd { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500; }
-code { font-size: .86em; background: var(--f3); padding: .12em .4em; border-radius: 6px; }
-pre { background: #0a1514; border: 1px solid var(--linie); border-radius: 12px; padding: 14px 16px; overflow-x: auto; line-height: 1.55; font-size: 14px; }
+h1, h2, h3 { margin: 0; }
+.mono, code, pre, kbd { font-family: "GS Code", ui-monospace, monospace; font-weight: 500; }
+code { font-size: .86em; background: var(--f3); padding: .12em .4em; border-radius: 4px; }
+pre { background: #091312; border: 1px solid var(--linie); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.55; font-size: 14px; }
 pre code { background: none; padding: 0; font-size: inherit; }
-kbd { font-size: .8em; background: var(--f3); border: 1px solid var(--linie); border-bottom-width: 3px; border-radius: 6px; padding: .15em .45em; white-space: nowrap; color: var(--t); }
-:focus-visible { outline: 3px solid var(--galben); outline-offset: 3px; border-radius: 6px; }
+kbd { font-size: .8em; background: var(--f3); border: 1px solid var(--linie); border-bottom-width: 3px; border-radius: 4px; padding: .15em .45em; white-space: nowrap; color: var(--t); }
+:focus-visible { outline: 3px solid var(--galben); outline-offset: 3px; }
 ::selection { background: var(--galben); color: var(--pe-galben); }
+.nw { white-space: nowrap; }
 
-.w { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.w { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
 .sari { position: absolute; left: -9999px; }
 .sari:focus { left: 12px; top: 12px; background: var(--galben); color: var(--pe-galben); padding: 8px 12px; z-index: 10; }
 
-/* Antetul */
-header.sus .w { display: flex; align-items: center; gap: 28px; padding-top: 22px; padding-bottom: 22px; font-size: 15px; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.01em; margin-right: auto; color: var(--t); text-decoration: none; }
+/* Antetul: o riglă subțire */
+header.sus { border-bottom: 1px solid var(--linie); }
+header.sus .w { display: flex; align-items: center; gap: 30px; min-height: 68px; font: 500 13px "GS Code", monospace; letter-spacing: .04em; text-transform: uppercase; }
+.logo { display: flex; align-items: center; gap: 10px; font: 800 21px "Roboto Slab", serif; letter-spacing: 0; text-transform: none; margin-right: auto; color: var(--t); text-decoration: none; }
 .logo:hover { color: var(--t); }
-.logo img { width: 32px; height: 32px; }
-header.sus nav { display: flex; gap: 26px; }
+.logo img { width: 28px; height: 28px; }
+header.sus nav { display: flex; gap: 28px; }
 header.sus nav a, .limba { color: var(--st); text-decoration: none; }
 header.sus nav a:hover, .limba:hover { color: var(--t); }
 header.sus nav a[aria-current="page"] { color: var(--t); box-shadow: 0 2px 0 var(--galben); }
-.pastila { color: var(--pe-galben); background: var(--galben); padding: 8px 16px; border-radius: 99px; font-weight: 600; text-decoration: none; }
-.pastila:hover { color: var(--pe-galben); background: #f6cf6c; }
+.pastila { color: var(--galben); text-decoration: none; }
+.pastila::after { content: " →"; }
+.pastila:hover { color: #f6cf6c; }
 
 /* Butoanele */
-.btn { display: inline-block; padding: 15px 26px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 17px; }
-.btn.p { background: var(--galben); color: var(--pe-galben); box-shadow: 0 10px 30px rgba(242, 193, 78, .22); }
+.btn { display: inline-block; padding: 14px 22px; border-radius: 3px; font-weight: 600; text-decoration: none; font-size: 16px; }
+.btn.p { background: var(--galben); color: var(--pe-galben); }
 .btn.p:hover { background: #f6cf6c; color: var(--pe-galben); }
 .btn.s { color: var(--t); box-shadow: inset 0 0 0 1px var(--linie); }
 .btn.s:hover { background: var(--f2); color: var(--t); }
 .butoane { display: flex; flex-wrap: wrap; gap: 10px; }
 .nota { font-size: 14px; color: var(--st); margin: 18px 0 0; }
 
-/* Începutul: titlul pe mijloc, apoi aplicația, luminată din spate */
-.erou { text-align: center; max-width: 920px; margin: 0 auto; padding: 104px 0 0; }
-.erou h1 { font-size: clamp(48px, 7.6vw, 92px); line-height: .98; letter-spacing: -.045em; font-weight: 800; margin: 0 0 28px; }
-.erou h1 span { color: var(--teal); }
-.erou .lead { font-size: clamp(19px, 2vw, 22px); color: var(--st); margin: 0 auto 40px; max-width: 34ch; }
-.erou .butoane { justify-content: center; }
-.scena { position: relative; margin: 96px auto 0; max-width: 1080px; }
-.scena::before { content: ""; position: absolute; inset: -12% -8% 10%; background: radial-gradient(closest-side, rgba(79, 194, 178, .28), transparent); filter: blur(30px); z-index: -1; }
-.ecran { border-radius: 18px; overflow: hidden; box-shadow: 0 50px 120px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .07); }
+/* Începutul: titlul la stânga, căutarea la dreapta */
+.erou { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: center; padding: 88px 0 96px; }
+.semn { display: inline-block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--galben); border: 1px solid rgba(242, 193, 78, .4); padding: 5px 10px; margin-bottom: 28px; }
+.erou h1 { font: 800 clamp(40px, 4.8vw, 64px)/1.02 "Roboto Slab", serif; letter-spacing: -.01em; margin-bottom: 26px; }
+.erou h1 em { font-style: normal; color: var(--teal); }
+.erou .lead { color: var(--st); font-size: 20px; margin: 0 0 34px; max-width: 32ch; }
+.cauta { background: var(--f2); border: 1px solid var(--linie); border-radius: 6px; overflow: hidden; box-shadow: 0 40px 80px rgba(0, 0, 0, .45); }
+.camp { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--linie); font-size: 22px; }
+.camp svg { flex: none; opacity: .6; }
+.camp .scris { border-right: 2px solid var(--galben); padding-right: 3px; white-space: nowrap; overflow: hidden; width: 3.1ch; letter-spacing: .04em; }
+.rez-cap { display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; font-size: 12px; color: var(--st); text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--linie); }
+.rez { display: grid; grid-template-columns: 52px 1fr auto auto; gap: 16px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--linie); }
+.rez:last-child { border-bottom: 0; }
+.rez img { width: 52px; height: 52px; border-radius: 4px; }
+.rez b { font-weight: 600; display: block; line-height: 1.3; }
+.rez small { color: var(--st); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .camp .scris { animation: scrie 1.6s steps(3) .4s both, clipeste 1s step-end 2s infinite; }
+  .rez { animation: apare .4s ease both; }
+  .rez:nth-child(3) { animation-delay: 2.1s; } .rez:nth-child(4) { animation-delay: 2.25s; } .rez:nth-child(5) { animation-delay: 2.4s; }
+}
+@keyframes scrie { from { width: 0; } }
+@keyframes clipeste { 50% { border-color: transparent; } }
+@keyframes apare { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Etichetele: locația și starea */
+.loc { font-size: 12px; color: var(--galben); border: 1px solid rgba(242, 193, 78, .35); padding: 4px 8px; white-space: nowrap; }
+.st { font-size: 12px; padding: 4px 8px; border-radius: 3px; white-space: nowrap; }
+.st.nou { background: rgba(79, 194, 178, .16); color: #7fdacd; }
+.st.fol { background: rgba(255, 255, 255, .07); color: var(--st); }
+.st.def { background: rgba(240, 110, 90, .16); color: #f39a8a; }
+.st.rep { background: rgba(242, 193, 78, .16); color: var(--galben); }
+.st.vand { background: rgba(110, 160, 240, .16); color: #9cc0f6; }
 
 /* Secțiunile primei pagini */
-.sect { padding: 150px 0 0; }
-.sect h2 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; margin: 0 0 16px; }
-.sect .intro { color: var(--st); font-size: 20px; max-width: 44ch; margin: 0 0 24px; }
-.sect.centrat { text-align: center; }
-.sect.centrat h2, .sect.centrat .intro { margin-left: auto; margin-right: auto; }
-.rand { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; padding: 72px 0 0; }
-.rand:nth-child(even) .txt { order: 2; }
-.rand .nr { display: block; color: var(--galben); font-size: 14px; letter-spacing: .08em; margin-bottom: 18px; }
-.rand h3 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; margin: 0 0 16px; }
-.rand p { color: var(--st); font-size: 20px; margin: 0; max-width: 32ch; }
-.rand figure { margin: 0; justify-self: center; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .07); }
-.rand figure.ingust { max-width: 460px; }
-.rand figure img { width: 100%; }
-.sect.centrat .rand { text-align: left; }
-.al-tau { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-.al-tau .intro { margin: 0; }
-.al-tau ul { list-style: none; padding: 0; margin: 0; }
-.al-tau li { padding: 18px 0; border-bottom: 1px solid var(--linie); display: flex; gap: 16px; align-items: baseline; }
-.al-tau li:last-child { border-bottom: 0; }
-.al-tau li b { color: var(--galben); font-weight: 500; min-width: 11ch; white-space: nowrap; }
-.final { text-align: center; padding: 170px 0 150px; }
-.final h2 { margin: 0 auto 18px; font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -.04em; font-weight: 800; }
-.final .intro { color: var(--st); font-size: 21px; margin: 0 auto 40px; }
+.sect { padding: 96px 0; border-top: 1px solid var(--linie); }
+.sect h2 { font: 800 clamp(32px, 3.6vw, 46px)/1.08 "Roboto Slab", serif; letter-spacing: -.01em; margin-bottom: 16px; }
+.sect .intro { color: var(--st); font-size: 19px; margin: 0; }
+.doua { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: start; }
+.doua.cap { align-items: end; margin-bottom: 44px; }
+.doua.cap h2 { margin: 0; }
+.arbore { background: #091312; border: 1px solid var(--linie); border-radius: 6px; padding: 26px 28px; font-size: 15.5px; line-height: 2; }
+.arbore b { color: var(--galben); font-weight: 500; }
+.arbore .c { color: var(--st); }
+.registru { width: 100%; border-collapse: collapse; }
+.registru th { text-align: left; font: 500 12px "GS Code", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--st); padding: 0 14px 12px; border-bottom: 1px solid var(--t); }
+.registru td { padding: 12px 14px; border-bottom: 1px solid var(--linie); vertical-align: middle; }
+.registru .nr { font: 500 13px "GS Code", monospace; color: var(--st); width: 1%; }
+.registru th.nr { font-size: 12px; }
+.registru .lucru { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.registru .lucru img { width: 40px; height: 40px; border-radius: 4px; flex: none; }
+.registru .buc { font: 500 15px "GS Code", monospace; text-align: right; width: 1%; }
+.registru tbody tr:hover td { background: var(--f2); }
+
+/* Benzile de etichetat, întrebările și finalul */
+.banda { display: inline-block; background: var(--galben); color: var(--pe-galben); font: 500 15px "GS Code", monospace; letter-spacing: .14em; text-transform: uppercase; padding: 6px 14px 5px; transform: rotate(-1.2deg); box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.banda.t { background: var(--teal); color: #062420; transform: rotate(.8deg); }
+.intrebari-s h2 { font: 800 clamp(36px, 4.4vw, 60px)/1 "Saira", sans-serif; text-transform: uppercase; letter-spacing: -.01em; margin: 22px 0 18px; }
+.intrebari-s .intro { font-size: 20px; max-width: 44ch; margin-bottom: 56px; }
+.intrebari { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--t); }
+.intrebari > div { padding: 30px 30px 10px 0; }
+.intrebari > div + div { padding-left: 30px; border-left: 1px solid var(--linie); }
+.intrebari .nr { font: 800 64px/1 "Saira", sans-serif; color: var(--f3); -webkit-text-stroke: 1px var(--linie2); }
+.intrebari h3 { font: 700 27px/1.15 "Saira", sans-serif; margin: 14px 0 10px; }
+.intrebari p { color: var(--st); margin: 0; font-size: 17px; }
+.mic { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 7px; }
+.mic .st { border-radius: 0; }
+.cmd { display: flex; align-items: center; gap: 10px; background: #091312; border: 1px solid var(--linie); padding: 10px 14px; font: 500 15px "GS Code", monospace; }
+.cmd b { color: var(--galben); font-weight: 500; }
+.cmd span { color: var(--st); }
+.final { text-align: center; padding: 110px 0 120px; border-top: 1px solid var(--linie); }
+.final h2 { font: 800 clamp(44px, 6vw, 88px)/.95 "Saira", sans-serif; text-transform: uppercase; margin: 24px 0 18px; }
+.final .intro { color: var(--st); font-size: 20px; margin: 0 0 32px; }
 .final .butoane { justify-content: center; }
+.final .nota { margin-top: 22px; }
 .final .nota a { color: var(--st); }
 
 /* Paginile cu text: documentația, știrile, confidențialitatea */
 .pagina { max-width: 780px; margin: 0 auto; padding: 36px 32px 96px; }
-.pagina h1 { font-size: clamp(36px, 5vw, 52px); line-height: 1.04; letter-spacing: -.03em; font-weight: 800; margin: 10px 0 16px; }
+.pagina h1 { font-family: "Roboto Slab", serif; font-size: clamp(34px, 4.6vw, 50px); line-height: 1.08; letter-spacing: -.01em; font-weight: 800; margin: 10px 0 16px; }
 .pagina .lead { font-size: 20px; color: var(--st); margin: 0 0 32px; }
-.pagina h2 { font-size: 28px; letter-spacing: -.02em; font-weight: 800; margin: 56px 0 12px; scroll-margin-top: 20px; }
+.pagina h2 { font-family: "Roboto Slab", serif; font-size: 28px; letter-spacing: -.01em; font-weight: 800; margin: 56px 0 12px; scroll-margin-top: 20px; }
 .pagina h3 { font-size: 20px; font-weight: 600; margin: 30px 0 8px; }
 .pagina p, .pagina li { color: #dcd7cd; }
 .pagina li { margin: 6px 0; }
 .pagina strong { color: var(--t); }
 .pagina table { width: 100%; border-collapse: collapse; margin: 12px 0 22px; font-size: 16.5px; }
 .pagina th, .pagina td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--linie); vertical-align: top; color: #dcd7cd; }
-.pagina th { font: 500 12px/1.4 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--galben); }
+.pagina th { font: 500 12px/1.4 "GS Code", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--galben); }
 .pagina td:first-child { white-space: nowrap; width: 1%; color: var(--t); font-weight: 600; }
 .pagina figure { margin: 28px 0; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 1px var(--linie); }
 .pagina figure.ingusta { max-width: 460px; margin-left: auto; margin-right: auto; }
 .cuprins { background: var(--f2); border: 1px solid var(--linie); border-radius: 16px; padding: 18px 24px; margin: 0 0 12px; }
-.cuprins strong { font: 500 12px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--galben); }
+.cuprins strong { font: 500 12px/1 "GS Code", monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--galben); }
 .cuprins ol { margin: 12px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
 .cuprins li { margin: 3px 0; }
 .cuprins a { color: var(--t); text-decoration: none; }
 .cuprins a:hover { color: var(--teal); }
-.eticheta { display: inline-block; font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; background: var(--galben); color: var(--pe-galben); padding: 5px 9px; border-radius: 5px; }
+.eticheta { display: inline-block; font: 500 12px/1 "GS Code", monospace; letter-spacing: .06em; text-transform: uppercase; background: var(--galben); color: var(--pe-galben); padding: 5px 9px; border-radius: 5px; }
 .eticheta.stinsa { background: var(--f3); color: var(--st); }
-.data { font: 500 14px/1 "JetBrains Mono", monospace; color: var(--st); }
+.data { font: 500 14px/1 "GS Code", monospace; color: var(--st); }
 .inapoi { font-size: 15px; color: var(--st); text-decoration: none; }
 .stiri { list-style: none; padding: 0; margin: 0; }
 .stiri li { padding: 26px 0; border-bottom: 1px solid var(--linie); }
-.stiri a { font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: var(--t); text-decoration: none; }
+.stiri a { font-family: "Roboto Slab", serif; font-size: 24px; font-weight: 800; letter-spacing: -.01em; color: var(--t); text-decoration: none; }
 .stiri a:hover { color: var(--teal); }
 .stiri p { margin: 8px 0 0; color: var(--st); }
 
@@ -130,24 +175,32 @@ footer p a { color: var(--st); }
 .copyleft { display: inline-block; transform: scaleX(-1); } /* un „©” oglindit, merge cu orice font */
 
 @media (max-width: 900px) {
-  .al-tau, .rand { grid-template-columns: 1fr; gap: 36px; }
-  .rand:nth-child(even) .txt { order: 0; }
-  .erou { padding-top: 56px; }
-  .scena { margin-top: 64px; }
+  .erou, .doua { grid-template-columns: 1fr; gap: 36px; }
+  .doua.cap { gap: 16px; }
+  .intrebari { grid-template-columns: 1fr; }
+  .intrebari > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--linie); }
   .cuprins ol { columns: 1; }
+  .erou { padding: 56px 0 72px; }
+  .sect { padding: 72px 0; }
 }
 @media (max-width: 600px) {
   .w { padding: 0 20px; }
-  header.sus .w { gap: 16px; flex-wrap: wrap; }
+  header.sus .w { gap: 16px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
   header.sus nav { gap: 16px; }
   .pastila { display: none; }
-  .erou .lead { font-size: 19px; }
   .btn { width: 100%; text-align: center; }
-  .sect { padding-top: 110px; }
-  .final { padding: 120px 0 100px; }
-  .al-tau li { flex-direction: column; gap: 2px; }
+  .rez { grid-template-columns: 44px 1fr auto; gap: 12px; padding: 12px 14px; }
+  .rez img { width: 44px; height: 44px; }
+  .rez .st { display: none; }
+  .camp { padding: 14px; }
+  .rez-cap { padding: 10px 14px; }
+  .registru .nr, .registru .col-st { display: none; }
+  .registru td, .registru th { padding-left: 6px; padding-right: 6px; }
+  .registru .lucru { gap: 10px; font-size: 16px; line-height: 1.3; }
+  .registru .lucru img { width: 36px; height: 36px; }
+  .arbore { font-size: 13.5px; padding: 20px; }
+  .final { padding: 88px 0 96px; }
   .pagina { padding: 20px 20px 72px; }
   .pagina td:first-child { white-space: normal; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-.nw { white-space: nowrap; }
