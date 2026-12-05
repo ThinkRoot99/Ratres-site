@@ -134,7 +134,7 @@
   <tbody>
     <tr><td>Arhivă <code>.zip</code></td><td>da</td><td>da</td><td>da</td></tr>
     <tr><td>Tabel <code>.csv</code></td><td>da</td><td>da</td><td>nu</td></tr>
-    <tr><td>Listă <code>products.json</code></td><td>în arhivă</td><td>da</td><td>da, din dosarul <code>images</code> de lângă el</td></tr>
+    <tr><td>Listă <code>.json</code></td><td>da</td><td>da</td><td>la import, din dosarul <code>images</code> de lângă ea</td></tr>
   </tbody>
 </table>
 <p>La import, dacă ai deja lucruri, Ratres te întreabă dacă le <strong>adaugi</strong> pe cele din fișier la lista ta sau dacă <strong>înlocuiești</strong> lista cu ele. Oricum ai alege, mesajul de jos are <strong>Anulează</strong>, care îți aduce înapoi lista de dinainte. Fișierul din care imporți nu se schimbă.</p>
@@ -181,8 +181,9 @@ Cablu HDMI 2 m;Cutia 3</code></pre>
 "SSD Samsung 870 EVO 1 TB","Componente","SSD-uri","Cutia 1",2,"Nou","sata, 2.5",""
 "Cablu HDMI 2 m","Cabluri","HDMI","Cutia 3",4,"Folosit","","Unul are mufa slăbită."</code></pre>
 
-<h3 id="json">Lista (products.json)</h3>
-<p><code>products.json</code> e fișierul în care Ratres își ține lista, în <code>~/.ratres</code> și în arhivă. Îl poți importa direct: e calea pentru o listă din RootStock sau pentru o listă făcută de un alt program. Pozele se iau din dosarul <code>images</code> de lângă fișier; o poză care lipsește se sare, fără să oprească importul.</p>
+<h3 id="json">Lista (.json)</h3>
+<p><strong>☰ → Exportă ca listă (JSON)…</strong> salvează toată lista în forma în care o ține Ratres, fără poze: e la fel ca <code>products.json</code> din <code>~/.ratres</code> și din arhivă. E potrivită pentru alte programe sau pentru cine vrea să lucreze direct cu datele.</p>
+<p>Poți importa un astfel de fișier: e calea pentru o listă din RootStock sau pentru o listă făcută de un alt program. Pozele se iau din dosarul <code>images</code> de lângă fișier; o poză care lipsește se sare, fără să oprească importul.</p>
 <p>Fișierul e o listă JSON de obiecte, câte unul pentru fiecare lucru:</p>
 <pre><code>[
   {
@@ -247,7 +248,7 @@ Cablu HDMI 2 m;Cutia 3</code></pre>
   <li><code>images/</code>: pozele lucrurilor tale.</li>
 </ul>
 <p>Ca să faci o copie de siguranță sau să-ți muți lista pe alt calculator, copiezi tot dosarul <code>~/.ratres</code>. Ratres nu trimite niciodată nimic pe internet: lista ta e doar a ta.</p>
-<p><strong>Vii de la RootStock?</strong> Deschizi <strong>☰ → Importă o listă…</strong> și alegi vechiul <code>products.json</code>; pozele se iau din dosarul <code>images</code> de lângă el. Cutia fiecărui lucru devine locația lui. Detalii la <a href="#json">Lista (products.json)</a>.</p>
+<p><strong>Vii de la RootStock?</strong> Deschizi <strong>☰ → Importă o listă…</strong> și alegi vechiul <code>products.json</code>; pozele se iau din dosarul <code>images</code> de lângă el. Cutia fiecărui lucru devine locația lui. Detalii la <a href="#json">Lista (.json)</a>.</p>
 
 <h2 id="dezinstalare">Dezinstalarea</h2>
 <p>Dezinstalarea scoate aplicația, nu lista ta: ea rămâne în <code>~/.ratres</code> până ștergi tu dosarul.</p>

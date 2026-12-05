@@ -134,7 +134,7 @@
   <tbody>
     <tr><td><code>.zip</code> archive</td><td>yes</td><td>yes</td><td>yes</td></tr>
     <tr><td><code>.csv</code> spreadsheet</td><td>yes</td><td>yes</td><td>no</td></tr>
-    <tr><td><code>products.json</code> list</td><td>inside the archive</td><td>yes</td><td>yes, from the <code>images</code> folder next to it</td></tr>
+    <tr><td><code>.json</code> list</td><td>yes</td><td>yes</td><td>on import, from the <code>images</code> folder next to it</td></tr>
   </tbody>
 </table>
 <p>When you import and already have items, Ratres asks whether to <strong>add</strong> the ones from the file to your list or to <strong>replace</strong> your list with them. Either way, the message at the bottom has <strong>Undo</strong>, which brings back the list you had before. The file you import from is not changed.</p>
@@ -181,8 +181,9 @@ Samsung 870 EVO 1 TB SSD,Box 1
 "Samsung 870 EVO 1 TB SSD","Components","SSDs","Box 1",2,"New","sata, 2.5",""
 "HDMI cable, 2 m","Cables","HDMI","Box 3",4,"Used","","One has a loose plug."</code></pre>
 
-<h3 id="json">The list (products.json)</h3>
-<p><code>products.json</code> is the file in which Ratres keeps its list, in <code>~/.ratres</code> and in the archive. You can import it directly: it is the way for a list from RootStock or a list made by another program. The pictures are taken from the <code>images</code> folder next to the file; a missing picture is skipped without stopping the import.</p>
+<h3 id="json">The list (.json)</h3>
+<p><strong>☰ → Export as a list (JSON)…</strong> saves the whole list in the form Ratres keeps it, without pictures: it is the same as the <code>products.json</code> in <code>~/.ratres</code> and in the archive. It suits other programs, or anyone who wants to work with the data directly.</p>
+<p>You can import such a file: it is the way for a list from RootStock or a list made by another program. The pictures are taken from the <code>images</code> folder next to the file; a missing picture is skipped without stopping the import.</p>
 <p>The file is a JSON list of objects, one for each item:</p>
 <pre><code>[
   {
@@ -247,7 +248,7 @@ Samsung 870 EVO 1 TB SSD,Box 1
   <li><code>images/</code>: the pictures of your items.</li>
 </ul>
 <p>To back up your list, or to take it to another computer, copy the whole <code>~/.ratres</code> folder. Ratres never sends anything over the internet: your list is yours alone.</p>
-<p><strong>Coming from RootStock?</strong> Open <strong>☰ → Import a list…</strong> and choose your old <code>products.json</code>; the pictures are taken from the <code>images</code> folder next to it. The box of each item becomes its location. Details under <a href="#json">The list (products.json)</a>.</p>
+<p><strong>Coming from RootStock?</strong> Open <strong>☰ → Import a list…</strong> and choose your old <code>products.json</code>; the pictures are taken from the <code>images</code> folder next to it. The box of each item becomes its location. Details under <a href="#json">The list (.json)</a>.</p>
 
 <h2 id="uninstall">Uninstalling</h2>
 <p>Uninstalling removes the app, not your list: it stays in <code>~/.ratres</code> until you delete that folder yourself.</p>
