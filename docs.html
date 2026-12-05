@@ -126,24 +126,30 @@
 <p>Select an item in the list and press <kbd>Delete</kbd>, or press <strong>Delete item</strong> at the bottom of its card. A message with <strong>Undo</strong> appears at the bottom of the window; press it, or <kbd>Ctrl</kbd>+<kbd>Z</kbd>, and the item comes back exactly as it was.</p>
 
 <h2 id="printing">Printing</h2>
-<p>Press <kbd>Ctrl</kbd>+<kbd>P</kbd> or open <strong>☰ → Print the list…</strong>. What the list shows is printed: every item, a category, a location or the results of a search. On paper, the items are grouped by location, in alphabetical order, with the category, the state and the quantity, so you know what is in each box, shelf or drawer.</p>
+<p>Press <kbd>Ctrl</kbd>+<kbd>P</kbd> or open <strong>☰ → Print → The list…</strong>. What the list shows is printed: every item, a category, a location or the results of a search. On paper, the items are grouped by location, in alphabetical order, with the category, the state and the quantity, so you know what is in each box, shelf or drawer.</p>
 <p>In the print window you can also choose <strong>Print to File</strong>, to keep the list as a PDF.</p>
 
 <h2 id="tidy">Tidying up the list</h2>
 <p><strong>Location and category</strong> say different things. The location is <em>where</em> an item is: a box, a shelf, the attic, the bedroom, the shed. The category is <em>what kind</em> of item it is: components, cables, tools. An SSD sits in "Box 2" (location) and is a component (category).</p>
-<p><strong>☰ → Tidy up the list…</strong> looks for three things and shows them to you, so you decide:</p>
+<p><strong>☰ → List → Tidy up the list…</strong> (<kbd>Ctrl</kbd>+<kbd>T</kbd>) looks for three things and shows them to you, so you decide:</p>
 <ul>
   <li><strong>Locations that look the same.</strong> A typo makes a new location: "Bxo 2" next to "Box 2", or "Box 2" next to "Box 02". With <strong>Merge</strong>, the items in the location with fewer items move to the other one. Locations with different numbers, such as "Box 1" and "Box 2", are never offered.</li>
   <li><strong>Locations written as categories.</strong> An item whose category is the name of a location, such as "Box 2". <strong>Move</strong> puts the name under Location (if the item has none yet) and clears the category, ready for a real one.</li>
   <li><strong>Suggested categories</strong> for items without a category. Ratres learns from your items that already have one: if all your SSDs are under "Components › SSDs", a new SSD gets the same suggestion. A new list, with nothing to learn from, gets suggestions from common hardware words. <strong>Apply</strong> accepts one, <strong>Apply all</strong> accepts them all.</li>
 </ul>
 <p>After each change, the message at the bottom has <strong>Undo</strong>.</p>
-<p><strong>Renaming a location:</strong> right-click it on the left and choose <strong>Rename the location…</strong>, or select it and open <strong>☰ → Rename the selected location…</strong>. Every item in it moves to the new name. If you type the name of a location that already exists, the two are merged.</p>
+<h3 id="location">A location's name and description</h3>
+<p>Right-click the location on the left and choose <strong>Name and description…</strong>, or select it and press <kbd>Shift</kbd>+<kbd>F2</kbd> (in the menu: <strong>☰ → List → The selected location…</strong>). From the keyboard, the location's menu opens with <kbd>Shift</kbd>+<kbd>F10</kbd> or the Menu key.</p>
+<ul>
+  <li><strong>The name.</strong> A new name moves every item in the location to it. If you type the name of a location that already exists, the two are merged.</li>
+  <li><strong>The description</strong> is optional: a line you write, for example "old laptop parts". It shows under the location's name above the list, and on the label, under the name and in the QR code, before the automatic summary. To remove it, leave the field empty.</li>
+</ul>
 
 <h2 id="labels">Box labels with a QR code</h2>
-<p><strong>☰ → Print box labels…</strong> prints one label for each location, eight on an A4 page, with dotted lines to cut along. If a location is selected on the left, or you right-click it and choose <strong>Print its label…</strong>, only its label is printed.</p>
-<p>Each label has the location's name in large type, a QR code and, next to it, the same summary in plain text: what kinds of items are inside and how many pieces, from the most to the fewest. For example:</p>
+<p><strong>☰ → Print → Box labels…</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) prints one label for each location, eight on an A4 page, with dotted lines to cut along. If a location is selected on the left, or you right-click it and choose <strong>Print its label…</strong>, only its label is printed.</p>
+<p>Each label has the location's name in large type, its description (if it has one), a QR code and, next to it, the summary in plain text: what kinds of items are inside and how many pieces, from the most to the fewest. The summary is made from the list on its own; the description is yours. For example:</p>
 <pre><code>Box 2
+Memory and network, from the old server
 Memory (12)
 Routers (1)
 Switches (1)</code></pre>
@@ -153,7 +159,7 @@ Switches (1)</code></pre>
   <li>you put items in the box, take them out or move them to another location;</li>
   <li>you change the quantity of an item in the box;</li>
   <li>you change the category or subcategory of an item in the box, because the lines are counted by them;</li>
-  <li>you rename the location or merge it with another.</li>
+  <li>you rename the location, merge it with another or change its description.</li>
 </ul>
 <p>Item names, states, tags, notes and pictures are not in the code, so changing them needs no new label.</p>
 
@@ -170,17 +176,18 @@ Switches (1)</code></pre>
 <p>When you import and already have items, Ratres asks whether to <strong>add</strong> the ones from the file to your list or to <strong>replace</strong> your list with them. Either way, the message at the bottom has <strong>Undo</strong>, which brings back the list you had before. The file you import from is not changed.</p>
 
 <h3>The archive (.zip)</h3>
-<p><strong>☰ → Export the list, with pictures…</strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) makes an archive, such as <code>ratres-2026-12-05.zip</code>, with the whole list and the pictures it uses. It is the best backup and the simplest way to move your list to another computer: import it there with <strong>☰ → Import a list…</strong> (<kbd>Ctrl</kbd>+<kbd>O</kbd>).</p>
+<p><strong>☰ → Import and export → Export the list, with pictures…</strong> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) makes an archive, such as <code>ratres-2026-12-05.zip</code>, with the whole list and the pictures it uses. It is the best backup and the simplest way to move your list to another computer: import it there with <strong>☰ → Import and export → Import a list…</strong> (<kbd>Ctrl</kbd>+<kbd>O</kbd>).</p>
 <p>It is an ordinary archive that any archive program opens. Inside it has:</p>
 <pre><code>ratres-2026-12-05.zip
 ├── products.json      the list
+├── locations.json     the location descriptions (if you wrote any)
 └── images/            the pictures the list uses
     ├── ssd.png
     └── hdd.jpg</code></pre>
 <p>Ratres writes the archive without compression, because the pictures are already compressed. If you unpack it and remake it with another program that compresses it, Ratres can no longer read it. In that case, import the <code>products.json</code> from the unpacked folder: the pictures are taken from the <code>images</code> folder next to it.</p>
 
 <h3 id="csv">The spreadsheet (.csv)</h3>
-<p><strong>☰ → Export as a spreadsheet (CSV)…</strong> saves the whole list as a table, ordered by location, for LibreOffice Calc, Excel or Google Sheets. The spreadsheet has no pictures.</p>
+<p><strong>☰ → Import and export → Export as a spreadsheet (CSV)…</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>) saves the whole list as a table, ordered by location, for LibreOffice Calc, Excel or Google Sheets. The spreadsheet has no pictures.</p>
 <p>You can import this spreadsheet back, after changing it, or a spreadsheet of your own. It only has to follow a few rules:</p>
 <ul>
   <li><strong>The first row has the column names.</strong> Ratres recognises the columns by name, in English or Romanian, with or without accents, in upper or lower case.</li>
@@ -212,7 +219,7 @@ Samsung 870 EVO 1 TB SSD,Box 1
 "HDMI cable, 2 m","Cables","HDMI","Box 3",4,"Used","","One has a loose plug."</code></pre>
 
 <h3 id="json">The list (.json)</h3>
-<p><strong>☰ → Export as a list (JSON)…</strong> saves the whole list in the form Ratres keeps it, without pictures: it is the same as the <code>products.json</code> in <code>~/.ratres</code> and in the archive. It suits other programs, or anyone who wants to work with the data directly.</p>
+<p><strong>☰ → Import and export → Export as a list (JSON)…</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd>) saves the whole list in the form Ratres keeps it, without pictures: it is the same as the <code>products.json</code> in <code>~/.ratres</code> and in the archive. It suits other programs, or anyone who wants to work with the data directly.</p>
 <p>You can import such a file: it is the way for a list from RootStock or a list made by another program. The pictures are taken from the <code>images</code> folder next to the file; a missing picture is skipped without stopping the import.</p>
 <p>The file is a JSON list of objects, one for each item:</p>
 <pre><code>[
@@ -249,36 +256,50 @@ Samsung 870 EVO 1 TB SSD,Box 1
 <p>The <code>id</code> field in files written by Ratres does not matter on import: every imported item gets a new number.</p>
 
 <h2 id="shortcuts">Keyboard shortcuts</h2>
-<p>You can also see them in the app at any time: press <kbd>Ctrl</kbd>+<kbd>?</kbd> or open <strong>☰ → Keyboard shortcuts</strong>.</p>
+<p>You can also see them in the app at any time: press <kbd>Ctrl</kbd>+<kbd>?</kbd> or open <strong>☰ → Help → Keyboard Shortcuts</strong>.</p>
 <table>
   <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
   <tbody>
     <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>A new item.</td></tr>
     <tr><td><kbd>F2</kbd></td><td>Edit the selected item, starting with its name.</td></tr>
     <tr><td><kbd>Esc</kbd></td><td>Back to the list.</td></tr>
-    <tr><td><kbd>Delete</kbd></td><td>Delete the selected item (in the list).</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Move through the list.</td></tr>
+    <tr><td><kbd>Delete</kbd></td><td>Delete the selected item (from the list).</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo the deletion.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Search.</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Open the first search result.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd></td><td>Go to the first nine categories.</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>F2</kbd></td><td>Name and description of the selected location.</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>F10</kbd></td><td>The menu of the location you are on, on the left (the Menu key does the same).</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Tidy up the list.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Print what the list shows.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Print box labels.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Import a list.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Export the list, with pictures.</td></tr>
-    <tr><td><kbd>Enter</kbd></td><td>Open the first result of a search.</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd></td><td>Go to the first nine categories.</td></tr>
-    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Move through the list.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td><td>Export as a spreadsheet (CSV).</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd></td><td>Export as a list (JSON).</td></tr>
     <tr><td><kbd>F10</kbd></td><td>Open the main menu.</td></tr>
+    <tr><td><kbd>F9</kbd></td><td>Hide or show the sidebar.</td></tr>
+    <tr><td><kbd>F11</kbd></td><td>Maximize or restore the window.</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>F11</kbd></td><td>Full screen.</td></tr>
+    <tr><td><kbd>F1</kbd></td><td>Open the documentation (this page).</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>?</kbd></td><td>Show all the shortcuts.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Close the window.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td>Quit.</td></tr>
   </tbody>
 </table>
+<p><strong>The ☰ menu</strong> groups the commands by theme: <strong>List</strong> (tidying, the selected location, undoing a deletion), <strong>Print</strong>, <strong>Import and export</strong>, <strong>Window</strong> and <strong>Help</strong>. Each command shows its key next to it, so you can use Ratres from the keyboard alone.</p>
 
 <h2 id="data">Your data</h2>
 <p>Ratres keeps everything in one folder, <code>~/.ratres</code>, the same for the Flatpak and the AppImage:</p>
 <ul>
   <li><code>products.json</code>: every item, saved after each change. A new file replaces the old one only when it is complete, so an interrupted save never leaves you with half a list.</li>
   <li><code>products.json.bak</code>: the previous version, used by itself if the main file is ever damaged.</li>
+  <li><code>locations.json</code>: the location descriptions, if you wrote any.</li>
   <li><code>images/</code>: the pictures of your items.</li>
 </ul>
 <p>To back up your list, or to take it to another computer, copy the whole <code>~/.ratres</code> folder. Ratres never sends anything over the internet: your list is yours alone.</p>
-<p><strong>Coming from RootStock?</strong> Open <strong>☰ → Import a list…</strong> and choose your old <code>products.json</code>; the pictures are taken from the <code>images</code> folder next to it. The box of each item becomes its location. Details under <a href="#json">The list (.json)</a>.</p>
+<p><strong>Coming from RootStock?</strong> Open <strong>☰ → Import and export → Import a list…</strong> and choose your old <code>products.json</code>; the pictures are taken from the <code>images</code> folder next to it. The box of each item becomes its location. Details under <a href="#json">The list (.json)</a>.</p>
 
 <h2 id="uninstall">Uninstalling</h2>
 <p>Uninstalling removes the app, not your list: it stays in <code>~/.ratres</code> until you delete that folder yourself.</p>
