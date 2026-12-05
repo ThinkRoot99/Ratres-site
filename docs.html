@@ -130,9 +130,11 @@
 <p>In the print window you can also choose <strong>Print to File</strong>, to keep the list as a PDF.</p>
 
 <h2 id="tidy">Tidying up the list</h2>
-<p><strong>☰ → Tidy up the list…</strong> looks for two things and shows them to you, so you decide:</p>
+<p><strong>Location and category</strong> say different things. The location is <em>where</em> an item is: a box, a shelf, the attic, the bedroom, the shed. The category is <em>what kind</em> of item it is: components, cables, tools. An SSD sits in "Box 2" (location) and is a component (category).</p>
+<p><strong>☰ → Tidy up the list…</strong> looks for three things and shows them to you, so you decide:</p>
 <ul>
   <li><strong>Locations that look the same.</strong> A typo makes a new location: "Bxo 2" next to "Box 2", or "Box 2" next to "Box 02". With <strong>Merge</strong>, the items in the location with fewer items move to the other one. Locations with different numbers, such as "Box 1" and "Box 2", are never offered.</li>
+  <li><strong>Locations written as categories.</strong> An item whose category is the name of a location, such as "Box 2". <strong>Move</strong> puts the name under Location (if the item has none yet) and clears the category, ready for a real one.</li>
   <li><strong>Suggested categories</strong> for items without a category. Ratres learns from your items that already have one: if all your SSDs are under "Components › SSDs", a new SSD gets the same suggestion. A new list, with nothing to learn from, gets suggestions from common hardware words. <strong>Apply</strong> accepts one, <strong>Apply all</strong> accepts them all.</li>
 </ul>
 <p>After each change, the message at the bottom has <strong>Undo</strong>.</p>
@@ -145,7 +147,15 @@
 Memory (12)
 Routers (1)
 Switches (1)</code></pre>
-<p>Any phone camera reads the code, without an app and without the internet: it shows just the text above. Items are counted by subcategory (or by category, when they have no subcategory); items without a category go under "Other". When you put things in a box or take them out, print its label again.</p>
+<p>Any phone camera reads the code, without an app and without the internet: it shows just the text above. Items are counted by subcategory (or by category, when they have no subcategory); items without a category go under "Other". </p>
+<p><strong>A label does not update itself.</strong> The QR code holds the text from the moment it was printed; it is not linked to the list. Print a box's label again whenever something shown on it changes:</p>
+<ul>
+  <li>you put items in the box, take them out or move them to another location;</li>
+  <li>you change the quantity of an item in the box;</li>
+  <li>you change the category or subcategory of an item in the box, because the lines are counted by them;</li>
+  <li>you rename the location or merge it with another.</li>
+</ul>
+<p>Item names, states, tags, notes and pictures are not in the code, so changing them needs no new label.</p>
 
 <h2 id="import-export">Import and export</h2>
 <p>From the <strong>☰</strong> menu you can save your list to a file or bring in a list from a file. Ratres works with three kinds of files:</p>
