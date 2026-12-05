@@ -30,10 +30,10 @@ PAGES = {
 FEEDS = {"en": "news.xml", "ro": "lang/ro/stiri.xml"}
 NAV = {"en": [("docs", "Docs"), ("news", "News")], "ro": [("docs", "Documentație"), ("news", "Știri")]}
 TEXTE = {
-    "home": {"en": ("Ratres: know which box it's in", "Ratres keeps a list of your things, from SSDs to screwdrivers, and where each one is. A free app for Linux, with no account."),
-             "ro": ("Ratres: știi mereu în ce cutie e", "Ratres ține lista lucrurilor tale, de la SSD-uri la șurubelnițe, și locul fiecăruia. O aplicație liberă pentru Linux, fără cont.")},
-    "docs": {"en": ("Documentation · Ratres", "How to install Ratres, add your things, find them again, and where your list is kept."),
-             "ro": ("Documentație · Ratres", "Cum instalezi Ratres, cum adaugi lucrurile, cum le găsești și unde stă lista ta.")},
+    "home": {"en": ("Ratres: everything you own, exactly where you left it", "The personal catalogue for people who care about their things: every part, cable and tool, with its picture, its state and its exact place. Free, for Linux, no account."),
+             "ro": ("Ratres: tot ce ai, exact unde l-ai lăsat", "Catalogul personal pentru cei care țin la lucrurile lor: fiecare piesă, cablu și sculă, cu poza, starea și locul exact. Liber, pentru Linux, fără cont.")},
+    "docs": {"en": ("Documentation · Ratres", "Everything you need to put your things in order with Ratres and find them any time."),
+             "ro": ("Documentație · Ratres", "Tot ce-ți trebuie ca să-ți pui lucrurile în ordine cu Ratres și să le găsești oricând.")},
     "news": {"en": ("News · Ratres", "New versions of Ratres and what changed in them."),
              "ro": ("Știri · Ratres", "Versiunile noi ale lui Ratres și ce s-a schimbat în ele.")},
     "privacy": {"en": ("Privacy · Ratres", "Ratres does not collect anything about you, and this website does not track you."),
