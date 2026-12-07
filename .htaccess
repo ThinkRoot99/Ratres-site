@@ -4,6 +4,13 @@ Options -Indexes
 AddType image/webp .webp
 AddType font/woff2 .woff2
 AddType application/rss+xml .xml
+# HTTPS și fără „www.”
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://ratres.thinkopen.ro%{REQUEST_URI} [L,R=301]
+</IfModule>
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"

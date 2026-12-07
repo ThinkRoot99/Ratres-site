@@ -34,8 +34,8 @@ TEXTE = {
              "ro": ("Ratres: tot ce ai, exact unde l-ai lăsat", "Catalogul personal pentru cei care țin la lucrurile lor: fiecare piesă, cablu și sculă, cu poza, starea și locul exact. Liber, pentru Linux, fără cont.")},
     "docs": {"en": ("Documentation · Ratres", "Everything you need to put your things in order with Ratres and find them any time."),
              "ro": ("Documentație · Ratres", "Tot ce-ți trebuie ca să-ți pui lucrurile în ordine cu Ratres și să le găsești oricând.")},
-    "news": {"en": ("News · Ratres", "New versions of Ratres and what changed in them."),
-             "ro": ("Știri · Ratres", "Versiunile noi ale lui Ratres și ce s-a schimbat în ele.")},
+    "news": {"en": ("News · Ratres", "New versions of Ratres, the personal catalogue of your things for Linux, and what changed in each of them."),
+             "ro": ("Știri · Ratres", "Versiunile noi ale lui Ratres, catalogul personal al lucrurilor tale pentru Linux, și ce s-a schimbat în fiecare.")},
     "privacy": {"en": ("Privacy · Ratres", "Ratres does not collect anything about you, and this website does not track you."),
                 "ro": ("Confidențialitate · Ratres", "Ratres nu adună nimic despre tine, iar site-ul acesta nu te urmărește.")},
 }
@@ -95,11 +95,23 @@ def completeaza(text, lang, me):
     return text
 
 
-def head(lang, key, title, description):
+def head(lang, key, title, description, articol=None):
     n, m = (0, 1) if lang == "en" else (1, 0)
     me, other = PAGES[key][n], PAGES[key][m]
     A = root(me)
     ld = ""
+    if articol:
+        # o știre: articol de blog, cu data, prima imagine din text și cine îl publică
+        d, titlu, corp = articol
+        poza = re.search(r'<img src="\{A\}([^"]+)"', corp)
+        ld = '\n<script type="application/ld+json">' + json.dumps({
+            "@context": "https://schema.org", "@type": "BlogPosting", "headline": titlu, "description": description,
+            "datePublished": d, "url": url_of(me), "mainEntityOfPage": url_of(me),
+            "image": f"{SITE_URL}/{poza.group(1)}" if poza else f"{SITE_URL}/assets/img/og-{lang}.jpg", "inLanguage": lang,
+            "author": {"@type": "Organization", "name": "ThinkOpen", "url": "https://thinkopen.ro/"},
+            "publisher": {"@type": "Organization", "name": "ThinkOpen", "url": "https://thinkopen.ro/"},
+            "about": {"@type": "SoftwareApplication", "name": "Ratres", "url": SITE_URL + "/"},
+        }, ensure_ascii=False) + "</script>"
     if key == "home":
         ld = '\n<script type="application/ld+json">' + json.dumps({
             "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ratres",
@@ -185,6 +197,15 @@ def footer(lang, key):
 '''
 
 
+def ultima_schimbare(path):
+    """Ziua în care s-a schimbat ultima dată pagina: din git; azi, dacă are schimbări încă nesalvate."""
+    import subprocess
+    git = lambda *a: subprocess.run(["git", "-C", SITE, *a], capture_output=True, text=True).stdout.strip()
+    if git("status", "--porcelain", "--", path):
+        return date.today().isoformat()
+    return git("log", "-1", "--format=%cs", "--", path) or date.today().isoformat()
+
+
 def scrie(path, text):
     full = os.path.join(SITE, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -192,11 +213,11 @@ def scrie(path, text):
         f.write(text)
 
 
-def pagina(lang, key, corp, title, description, lata=False):
+def pagina(lang, key, corp, title, description, lata=False, articol=None):
     me = PAGES[key][0 if lang == "en" else 1]
     corp = completeaza(corp, lang, me)
     main = f'<main id="continut">\n{corp}\n</main>' if lata else f'<main id="continut" class="pagina">\n{corp}\n</main>'
-    scrie(me, "\n".join([head(lang, key, title, description), "<body>", header(lang, key), main, footer(lang, key)]))
+    scrie(me, "\n".join([head(lang, key, title, description, articol), "<body>", header(lang, key), main, footer(lang, key)]))
 
 
 def citeste(nume):
@@ -218,7 +239,7 @@ def main():
             key = "stire:" + s
             inapoi = ("← All news", "← Toate știrile")[n]
             sus = f'<p><a class="inapoi" href="{{L:news}}">{inapoi}</a></p>\n<p class="data"><time datetime="{d}">{data_frumoasa(d, lang)}</time></p>\n<h1>{titlu}</h1>\n'
-            pagina(lang, key, sus + corp, f"{titlu} · Ratres", rezumat)
+            pagina(lang, key, sus + corp, f"{titlu} · Ratres", rezumat, articol=(d, titlu, corp))
             items.append((d, s, titlu, rezumat))
         lista = "\n".join(f'<li><a href="{{L:stire:{s}}}">{t}</a><p><time datetime="{d}">{data_frumoasa(d, lang)}</time>. {r}</p></li>' for d, s, t, r in items)
         h = ("News", "Știri")[n]
@@ -239,14 +260,24 @@ def main():
           + '\n<body>\n<main id="continut" class="pagina"><h1>Page not found</h1><p class="lead">This page does not exist, or it has moved. <a href="/">Go to the home page</a>.</p>'
           + '<p class="lead" lang="ro">Pagina nu există sau s-a mutat. <a href="/lang/ro/">Mergi la prima pagină</a>.</p></main>\n</body>\n</html>\n')
     scrie("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
-    urls = "".join(f"\n  <url><loc>{url_of(p)}</loc></url>" for k in PAGES for p in PAGES[k])
-    scrie("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}\n</urlset>\n')
+    # harta site-ului: fiecare pagină cu ziua ultimei schimbări și perechea ei în cealaltă limbă
+    urls = "".join(f"\n  <url><loc>{url_of(p)}</loc><lastmod>{ultima_schimbare(p)}</lastmod>"
+                   + "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url_of(q)}"/>' for l, q in zip(("en", "ro"), PAGES[k]))
+                   + "</url>" for k in PAGES for p in PAGES[k])
+    scrie("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n')
     scrie(".htaccess", """# Site-ul Ratres: fișiere statice.
 ErrorDocument 404 /404.html
 Options -Indexes
 AddType image/webp .webp
 AddType font/woff2 .woff2
 AddType application/rss+xml .xml
+# HTTPS și fără „www.”
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\\. [NC]
+  RewriteRule ^ https://ratres.thinkopen.ro%{REQUEST_URI} [L,R=301]
+</IfModule>
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
