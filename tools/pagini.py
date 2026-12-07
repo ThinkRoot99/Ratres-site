@@ -13,7 +13,7 @@ SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = os.path.join(SITE, "tools", "continut")
 
 SITE_URL = "https://ratres.thinkopen.ro"
-EMAIL = "ratres@thinkopen.ro"
+EMAIL = "contact@thinkopen.ro"
 # Versiunea publicată (de schimbat la fiecare versiune nouă) și adresele pachetelor.
 VERSION = "0.3.0"
 REPO = "https://github.com/ThinkRoot99/Ratres"
