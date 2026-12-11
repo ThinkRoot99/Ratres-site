@@ -146,7 +146,7 @@
 <p>Right-click the location on the left and choose <strong>Name and description…</strong>, or select it and press <kbd>Shift</kbd>+<kbd>F2</kbd> (in the menu: <strong>☰ → Tidying and locations → Rename the selected category, subcategory or location…</strong>). From the keyboard, the location's menu opens with <kbd>Shift</kbd>+<kbd>F10</kbd> or the Menu key.</p>
 <ul>
   <li><strong>The name.</strong> A new name moves every item in the location to it. If you type the name of a location that already exists, the two are merged.</li>
-  <li><strong>The description</strong> is optional: a line you write, for example "old laptop parts". It shows under the location's name above the list, and on the label, under the name and in the QR code, before the automatic summary. To remove it, leave the field empty.</li>
+  <li><strong>The description</strong> is optional: a line you write, for example "old laptop parts". It shows under the location's name above the list, and in the QR code on the label, before the automatic summary. To remove it, leave the field empty.</li>
 </ul>
 
 <h2 id="labels">Box labels with a QR code</h2>
@@ -156,14 +156,15 @@
   <li><strong>By category:</strong> one label for each category, with its subcategories. It works even before you have filled in any location.</li>
 </ul>
 <p>They are printed eight on an A4 page, with dotted lines to cut along. If a location or a category is selected on the left, only its label is printed; the same with a right-click on it and <strong>Print its label…</strong>.</p>
-<p>Each label has the location's name in large type, its description (if it has one), a QR code and, next to it, the summary in plain text: what kinds of items are inside and how many pieces, from the most to the fewest. The summary is made from the list on its own; the description is yours. For example:</p>
+<p>A label has only the title in large type, a small line under it and the QR code. On a location's label, the small line shows the categories of the items in it; on a category's label, the locations its items are in (if they have one).</p>
+<p>What is inside is in the code: the title, the location's description (if it has one) and what kinds of items there are and how many pieces, from the most to the fewest. The summary is made from the list on its own; the description is yours. For example:</p>
 <pre><code>Box 2
 Memory and network, from the old server
 Memory (12)
 Routers (1)
 Switches (1)</code></pre>
-<p>Any phone camera reads the code, without an app and without the internet: it shows just the text above. Items are counted by subcategory (or by category, when they have no subcategory); an item with several subcategories counts under each; items without a category go under "Other".</p>
-<p>On a category's label, the lines are its subcategories; items without a subcategory appear by name. The code holds at most 12 lines, and long names are shortened so a phone reads it easily; next to the code, in plain text, the names stay whole.</p>
+<p>The code holds only text, no web addresses, and is read without the internet. On Android, the camera or Google Lens shows the text directly. On an iPhone, the camera opens the text as a search in Safari: you need Safari or a QR code app that shows the text. Items are counted by subcategory (or by category, when they have no subcategory); an item with several subcategories counts under each; items without a category go under "Other".</p>
+<p>On a category's label, the lines are its subcategories; items without a subcategory appear by name. The code holds at most 12 lines, and long names are shortened so a phone reads it easily.</p>
 <p><strong>A label does not update itself.</strong> The QR code holds the text from the moment it was printed; it is not linked to the list. Print a box's label again whenever something shown on it changes:</p>
 <ul>
   <li>you put items in the box, take them out or move them to another location;</li>
