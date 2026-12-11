@@ -83,14 +83,6 @@
 </ol>
 <p>At every start, Ratres adds itself to the applications menu; if you move the file, the menu entry follows it. For a new version, download it, start it once and delete the old file. Gear Lever and AppImageUpdate can also update it.</p>
 
-<h3>macOS</h3>
-<p>The <a href="https://github.com/ThinkRoot99/Ratres/releases/latest">releases page</a> also has two <code>.dmg</code> files, for macOS 15 or newer: <code>Ratres-0.4.0-macos-arm64.dmg</code> for Macs with Apple Silicon (M1 and newer) and <code>Ratres-0.4.0-macos-x86_64.dmg</code> for Intel Macs. The macOS version is new and has only been tried on virtual Macs.</p>
-<ol>
-  <li>Open the <code>.dmg</code> file and drag Ratres onto Applications.</li>
-  <li>Ratres is not signed by Apple, so macOS stops it the first time. Go to <strong>System Settings → Privacy &amp; Security</strong> and press <strong>Open Anyway</strong>; or, in Terminal: <code>xattr -dr com.apple.quarantine /Applications/Ratres.app</code>.</li>
-</ol>
-<p>On a Mac, shortcuts use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>. For a new version, replace Ratres in Applications with the one from the new <code>.dmg</code>.</p>
-
 <h2 id="first-steps">First steps</h2>
 <p>In a few minutes, your first item is in the catalogue. The window has three columns. On the left, the categories and locations; in the middle, the list of items; on the right, the details of the item you selected.</p>
 <ol>
@@ -321,7 +313,7 @@ Samsung 870 EVO 1 TB SSD,Box 1
 <p><strong>The ☰ menu</strong> groups the commands by theme: <strong>Tidying and locations</strong> (mistakes and suggested categories, the selected location, the deleted item), <strong>Print</strong>, <strong>Import and export</strong>, <strong>Window</strong> and <strong>Help</strong>. Each command shows its key next to it, so you can use Ratres from the keyboard alone.</p>
 
 <h2 id="data">Your data</h2>
-<p>Ratres keeps everything in one folder, <code>~/.ratres</code>, the same for the Flatpak, the AppImage and macOS:</p>
+<p>Ratres keeps everything in one folder, <code>~/.ratres</code>, the same for the Flatpak and the AppImage:</p>
 <ul>
   <li><code>products.json</code>: every item, saved after each change. A new file replaces the old one only when it is complete, so an interrupted save never leaves you with half a list.</li>
   <li><code>products.json.bak</code>: the previous version, used by itself if the main file is ever damaged.</li>
@@ -340,7 +332,6 @@ flatpak uninstall --unused</code></pre>
 <pre><code>rm ~/.local/share/applications/io.github.ThinkRoot99.Ratres.desktop
 rm ~/.local/share/icons/hicolor/scalable/apps/io.github.ThinkRoot99.Ratres.svg
 rm ~/.local/share/icons/hicolor/symbolic/apps/io.github.ThinkRoot99.Ratres-symbolic.svg</code></pre>
-<p><strong>macOS:</strong> move Ratres from Applications to the Bin.</p>
 
 <h2 id="help">Help</h2>
 <p>Found something that does not work, or have an idea? Open an issue on <a href="https://github.com/ThinkRoot99/Ratres/issues">GitHub</a> or write to <a href="mailto:contact@thinkopen.ro">contact@thinkopen.ro</a>.</p>

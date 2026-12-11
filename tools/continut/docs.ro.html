@@ -42,14 +42,6 @@
 </ol>
 <p>La fiecare pornire, Ratres se adaugă în meniul de aplicații; dacă muți fișierul, lansatorul îl urmează. Pentru o versiune nouă, o descarci, o pornești o dată și ștergi fișierul vechi. Gear Lever și AppImageUpdate îl pot actualiza și ele.</p>
 
-<h3>macOS</h3>
-<p>Pe <a href="{RELEASES}">pagina versiunilor</a> sunt și două fișiere <code>.dmg</code>, pentru macOS 15 sau mai nou: <code>Ratres-{VER}-macos-arm64.dmg</code> pentru Mac-urile cu Apple Silicon (M1 și mai noi) și <code>Ratres-{VER}-macos-x86_64.dmg</code> pentru cele cu Intel. Varianta pentru macOS e nouă și a fost încercată doar pe Mac-uri virtuale.</p>
-<ol>
-  <li>Deschizi fișierul <code>.dmg</code> și tragi Ratres peste Applications.</li>
-  <li>Ratres nu e semnat de Apple, așa că la prima pornire macOS îl oprește. Mergi în <strong>Setări sistem → Confidențialitate și securitate</strong> și apeși <strong>Deschide oricum</strong>; sau, în Terminal: <code>xattr -dr com.apple.quarantine /Applications/Ratres.app</code>.</li>
-</ol>
-<p>Pe Mac, scurtăturile merg cu <kbd>⌘</kbd> în loc de <kbd>Ctrl</kbd>. Pentru o versiune nouă, înlocuiești Ratres din Applications cu cel din noul <code>.dmg</code>.</p>
-
 <h2 id="primii-pasi">Primii pași</h2>
 <p>În câteva minute, primul lucru e în catalog. Fereastra are trei coloane. În stânga, categoriile și locațiile; în mijloc, lista lucrurilor; în dreapta, detaliile lucrului ales.</p>
 <ol>
@@ -280,7 +272,7 @@ Cablu HDMI 2 m;Cutia 3</code></pre>
 <p><strong>Meniul ☰</strong> are comenzile pe teme: <strong>Ordine și locații</strong> (greșelile și categoriile sugerate, locația aleasă, lucrul șters), <strong>Tipărește</strong>, <strong>Importă și exportă</strong>, <strong>Fereastra</strong> și <strong>Ajutor</strong>. Lângă fiecare comandă e scrisă tasta ei, așa că poți lucra în Ratres doar de la tastatură.</p>
 
 <h2 id="date">Datele tale</h2>
-<p>Ratres ține totul într-un singur dosar, <code>~/.ratres</code>, același pentru Flatpak, AppImage și macOS:</p>
+<p>Ratres ține totul într-un singur dosar, <code>~/.ratres</code>, același pentru Flatpak și AppImage:</p>
 <ul>
   <li><code>products.json</code>: fiecare lucru, salvat după fiecare schimbare. Un fișier nou îl înlocuiește pe cel vechi doar când e complet, așa că o salvare întreruptă nu te lasă niciodată cu jumătate de listă.</li>
   <li><code>products.json.bak</code>: versiunea de dinainte, folosită singură dacă fișierul principal s-ar strica vreodată.</li>
@@ -299,7 +291,6 @@ flatpak uninstall --unused</code></pre>
 <pre><code>rm ~/.local/share/applications/io.github.ThinkRoot99.Ratres.desktop
 rm ~/.local/share/icons/hicolor/scalable/apps/io.github.ThinkRoot99.Ratres.svg
 rm ~/.local/share/icons/hicolor/symbolic/apps/io.github.ThinkRoot99.Ratres-symbolic.svg</code></pre>
-<p><strong>macOS:</strong> muți Ratres din Applications la coș.</p>
 
 <h2 id="ajutor">Ajutor</h2>
 <p>Ai găsit ceva care nu merge sau ai o idee? Deschide o problemă pe <a href="{REPO}/issues">GitHub</a> sau scrie la <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
