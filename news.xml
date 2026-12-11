@@ -2,6 +2,8 @@
 <rss version="2.0"><channel>
   <title>Ratres news</title><link>https://ratres.thinkopen.ro/news.html</link>
   <description>New versions of Ratres and what changed in them.</description><language>en</language>
+  <item><title>Ratres 0.5.0: a copy of an item, with one key</title><link>https://ratres.thinkopen.ro/news/ratres-0-5-0.html</link><guid>https://ratres.thinkopen.ro/news/ratres-0-5-0.html</guid>
+    <pubDate>Fri, 11 Dec 2026 08:00:00 +0200</pubDate><description>Ctrl+D makes a copy with all the fields and the picture, ready for a new name; it works with several items at once too.</description></item>
   <item><title>Ratres 0.4.0: several items at once, labels by category</title><link>https://ratres.thinkopen.ro/news/ratres-0-4-0.html</link><guid>https://ratres.thinkopen.ro/news/ratres-0-4-0.html</guid>
     <pubDate>Fri, 11 Dec 2026 08:00:00 +0200</pubDate><description>Change or move several items in one go, labels even without locations, categories that collapse and more precise search.</description></item>
   <item><title>Ratres 0.3.0: QR code labels, import and export</title><link>https://ratres.thinkopen.ro/news/ratres-0-3-0.html</link><guid>https://ratres.thinkopen.ro/news/ratres-0-3-0.html</guid>
