@@ -115,7 +115,9 @@
 <ul>
   <li>Capital letters and diacritics do not matter: "sertar" also finds "Sertăraș".</li>
   <li>Several words must all match, in any order: "ddr4 laptop" finds only the laptop memory, not the desktop one.</li>
-  <li>The whole name of a location means that location: "box 2" shows everything in Box 2, and "ram box 2" only the memory in it, not what has "2 TB" or "250 GB" in its name. Locations of a single word, such as "Drawer", are searched like any other word.</li>
+  <li>Words match from the start of a word: "ram" finds RAM modules, not "Programmer".</li>
+  <li>Numbers are matched whole, and a number followed by its unit is searched together: "2 tb", "2tb" and "2 TB" are the same and do not find a 1 TB 2.5" disk. "2,5" and "2.5" are the same number.</li>
+  <li>The whole name of a location means that location: "box 2" shows everything in Box 2 (and in "Box 02"), and "ram box 2" only the memory in it, not what has "2 TB" or "250 GB" in its name. Locations of a single word, such as "Drawer", are searched like any other word.</li>
   <li>You can also see everything in a location by clicking it on the left, under Locations.</li>
   <li><kbd>Enter</kbd> opens the first result; <kbd>Esc</kbd> clears the search.</li>
 </ul>
