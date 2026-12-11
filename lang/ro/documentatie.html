@@ -107,6 +107,7 @@
 
 <h2 id="bara-laterala">Categorii și locații</h2>
 <p>Coloana din stânga arată <strong>Toate</strong>, apoi fiecare categorie cu subcategoriile ei, apoi fiecare locație, fiecare cu numărul lucrurilor din ea. Un clic arată doar lucrurile acelea. <strong>Fără categorie</strong> adună lucrurile pe care nu le-ai așezat încă.</p>
+<p><strong>Categoriile se strâng.</strong> O categorie cu subcategorii are o săgeată în față și stă strânsă, ca lista să rămână scurtă. Când alegi o categorie, ea se deschide și celelalte se strâng. Săgeata, sau tastele <kbd>→</kbd> și <kbd>←</kbd> (ori <kbd>+</kbd> și <kbd>−</kbd>), deschid și strâng o categorie fără să schimbe ce ai ales; <kbd>←</kbd> pe o subcategorie urcă la categoria ei.</p>
 <p>Categoriile, subcategoriile și locațiile nu se pregătesc nicăieri: apar de îndată ce un lucru le folosește și dispar când niciun lucru nu le mai folosește.</p>
 <p><strong>Redenumirea.</strong> Clic dreapta pe o categorie, o subcategorie sau o locație din stânga (sau o alegi și apeși <kbd>Shift</kbd>+<kbd>F2</kbd>). Noul nume trece la toate lucrurile ei. Dacă scrii un nume care există deja, cele două se unesc: două categorii cu tot cu subcategoriile lor, două subcategorii din aceeași categorie, două locații. După redenumire, mesajul de jos are <strong>Anulează</strong>.</p>
 
@@ -149,14 +150,20 @@
 </ul>
 
 <h2 id="etichete">Etichetele cu cod QR</h2>
-<p><strong>☰ → Tipărește → Etichete cu cod QR pentru cutii și locații…</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) tipărește câte o etichetă pentru fiecare locație, opt pe o foaie A4, cu linii punctate pe unde tai. Dacă ai ales o locație în stânga, sau dai clic dreapta pe ea și <strong>Tipărește eticheta…</strong>, se tipărește doar eticheta ei.</p>
+<p><strong>☰ → Tipărește → Etichete cu cod QR, pe locații sau pe categorii…</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) întreabă întâi ce etichete vrei:</p>
+<ul>
+  <li><strong>Pe locații:</strong> câte o etichetă pentru fiecare cutie sau loc, cu ce e în el.</li>
+  <li><strong>Pe categorii:</strong> câte o etichetă pentru fiecare categorie, cu subcategoriile ei. Merge și când n-ai scris încă nicio locație.</li>
+</ul>
+<p>Se tipăresc opt pe o foaie A4, cu linii punctate pe unde tai. Dacă ai ales în stânga o locație sau o categorie, se tipărește doar eticheta ei; la fel cu clic dreapta pe ea și <strong>Tipărește eticheta…</strong>.</p>
 <p>Pe fiecare etichetă sunt numele locației, mare, descrierea ei (dacă are una), un cod QR și, lângă el, rezumatul în clar: ce fel de lucruri sunt înăuntru și câte bucăți, de la cele mai multe la cele mai puține. Rezumatul se face singur, din listă; descrierea o scrii tu. De exemplu:</p>
 <pre><code>Cutia 2
 Memorii și rețea, de la serverul vechi
 Memorie RAM (12)
 Routere (1)
 Switch-uri (1)</code></pre>
-<p>Codul se citește cu camera oricărui telefon, fără aplicație și fără internet: arată doar textul de mai sus. Lucrurile sunt adunate pe subcategorii (sau pe categorii, dacă n-au subcategorie); un lucru cu mai multe subcategorii se numără la fiecare; cele fără categorie intră la „Altele”. </p>
+<p>Codul se citește cu camera oricărui telefon, fără aplicație și fără internet: arată doar textul de mai sus. Lucrurile sunt adunate pe subcategorii (sau pe categorii, dacă n-au subcategorie); un lucru cu mai multe subcategorii se numără la fiecare; cele fără categorie intră la „Altele”.</p>
+<p>Pe eticheta unei categorii, rândurile sunt subcategoriile ei; lucrurile fără subcategorie apar cu numele lor. În cod intră cel mult 12 rânduri, iar numele lungi se scurtează, ca telefonul să-l citească ușor; lângă cod, în clar, numele rămân întregi.</p>
 <p><strong>Eticheta nu se schimbă singură.</strong> Codul QR ține textul de la momentul tipăririi, nu se leagă de listă. Tipărește din nou eticheta unei cutii de fiecare dată când se schimbă ceva din ce apare pe ea:</p>
 <ul>
   <li>pui lucruri în cutie, le scoți sau le muți în altă locație;</li>
@@ -164,7 +171,7 @@ Switch-uri (1)</code></pre>
   <li>schimbi categoria sau subcategoria unui lucru din cutie, pentru că după ele se adună rândurile;</li>
   <li>redenumești locația, o unești cu alta sau îi schimbi descrierea.</li>
 </ul>
-<p>Numele lucrurilor, starea, etichetele, notele și pozele nu apar în cod, deci schimbarea lor nu cere o etichetă nouă.</p>
+<p>Starea, etichetele, notele și pozele nu apar în cod, deci schimbarea lor nu cere o etichetă nouă. Numele lucrurilor apar doar pe eticheta unei categorii, la lucrurile fără subcategorie.</p>
 
 <h2 id="import-export">Importul și exportul</h2>
 <p>Din meniul <strong>☰</strong> îți poți salva lista într-un fișier sau poți aduce o listă dintr-un fișier. Ratres lucrează cu trei feluri de fișiere:</p>
@@ -276,7 +283,7 @@ Cablu HDMI 2 m;Cutia 3</code></pre>
     <tr><td><kbd>Shift</kbd>+<kbd>F10</kbd></td><td>Meniul categoriei, subcategoriei sau locației pe care stai în stânga (la fel tasta Meniu).</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Găsește greșeli și sugerează categorii.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Tipărește ce se vede în listă.</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Tipărește etichete pentru cutii.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Tipărește etichete cu cod QR, pe locații sau pe categorii.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Importă o listă.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Exportă lista, cu pozele.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td><td>Exportă ca tabel (CSV).</td></tr>

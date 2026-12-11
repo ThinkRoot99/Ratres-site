@@ -107,6 +107,7 @@
 
 <h2 id="sidebar">Categories and locations</h2>
 <p>The left column shows <strong>All items</strong>, then every category with its subcategories, then every location, each with the number of items in it. Click one to see only those items. <strong>No category</strong> gathers the items you have not sorted yet.</p>
+<p><strong>Categories collapse.</strong> A category with subcategories has an arrow in front and stays collapsed, so the list stays short. Picking a category opens it and closes the others. The arrow, or <kbd>→</kbd> and <kbd>←</kbd> (or <kbd>+</kbd> and <kbd>−</kbd>), open and close a category without changing what is selected; <kbd>←</kbd> on a subcategory goes up to its category.</p>
 <p>Categories, subcategories and locations are not set up anywhere: they appear as soon as an item uses them, and disappear when no item uses them any more.</p>
 <p><strong>Renaming.</strong> Right-click a category, subcategory or location on the left (or select it and press <kbd>Shift</kbd>+<kbd>F2</kbd>). The new name moves to all its items. If you type a name that already exists, the two are merged: two categories with their subcategories, two subcategories of the same category, two locations. After renaming, the message at the bottom has <strong>Undo</strong>.</p>
 
@@ -149,14 +150,20 @@
 </ul>
 
 <h2 id="labels">Box labels with a QR code</h2>
-<p><strong>☰ → Print → QR code labels for boxes and locations…</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) prints one label for each location, eight on an A4 page, with dotted lines to cut along. If a location is selected on the left, or you right-click it and choose <strong>Print its label…</strong>, only its label is printed.</p>
+<p><strong>☰ → Print → QR code labels, by location or by category…</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) first asks which labels you want:</p>
+<ul>
+  <li><strong>By location:</strong> one label for each box or place, with what is in it.</li>
+  <li><strong>By category:</strong> one label for each category, with its subcategories. It works even before you have filled in any location.</li>
+</ul>
+<p>They are printed eight on an A4 page, with dotted lines to cut along. If a location or a category is selected on the left, only its label is printed; the same with a right-click on it and <strong>Print its label…</strong>.</p>
 <p>Each label has the location's name in large type, its description (if it has one), a QR code and, next to it, the summary in plain text: what kinds of items are inside and how many pieces, from the most to the fewest. The summary is made from the list on its own; the description is yours. For example:</p>
 <pre><code>Box 2
 Memory and network, from the old server
 Memory (12)
 Routers (1)
 Switches (1)</code></pre>
-<p>Any phone camera reads the code, without an app and without the internet: it shows just the text above. Items are counted by subcategory (or by category, when they have no subcategory); an item with several subcategories counts under each; items without a category go under "Other". </p>
+<p>Any phone camera reads the code, without an app and without the internet: it shows just the text above. Items are counted by subcategory (or by category, when they have no subcategory); an item with several subcategories counts under each; items without a category go under "Other".</p>
+<p>On a category's label, the lines are its subcategories; items without a subcategory appear by name. The code holds at most 12 lines, and long names are shortened so a phone reads it easily; next to the code, in plain text, the names stay whole.</p>
 <p><strong>A label does not update itself.</strong> The QR code holds the text from the moment it was printed; it is not linked to the list. Print a box's label again whenever something shown on it changes:</p>
 <ul>
   <li>you put items in the box, take them out or move them to another location;</li>
@@ -164,7 +171,7 @@ Switches (1)</code></pre>
   <li>you change the category or subcategory of an item in the box, because the lines are counted by them;</li>
   <li>you rename the location, merge it with another or change its description.</li>
 </ul>
-<p>Item names, states, tags, notes and pictures are not in the code, so changing them needs no new label.</p>
+<p>States, tags, notes and pictures are not in the code, so changing them needs no new label. Item names appear only on a category's label, for items without a subcategory.</p>
 
 <h2 id="import-export">Import and export</h2>
 <p>From the <strong>☰</strong> menu you can save your list to a file or bring in a list from a file. Ratres works with three kinds of files:</p>
@@ -276,7 +283,7 @@ Samsung 870 EVO 1 TB SSD,Box 1
     <tr><td><kbd>Shift</kbd>+<kbd>F10</kbd></td><td>The menu of the category, subcategory or location you are on, on the left (the Menu key does the same).</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Find mistakes and suggest categories.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Print what the list shows.</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Print box labels.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Print QR code labels, by location or by category.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Import a list.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Export the list, with pictures.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td><td>Export as a spreadsheet (CSV).</td></tr>
