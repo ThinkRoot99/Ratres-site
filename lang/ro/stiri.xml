@@ -2,6 +2,8 @@
 <rss version="2.0"><channel>
   <title>Știri Ratres</title><link>https://ratres.thinkopen.ro/lang/ro/stiri.html</link>
   <description>Versiunile noi ale lui Ratres și ce s-a schimbat în ele.</description><language>ro</language>
+  <item><title>Ratres 0.4.0: mai multe lucruri deodată, etichete pe categorii</title><link>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-4-0.html</link><guid>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-4-0.html</guid>
+    <pubDate>Fri, 11 Dec 2026 08:00:00 +0200</pubDate><description>Schimbi sau muți mai multe lucruri dintr-odată, etichete și fără locații, categorii care se strâng și o căutare mai precisă.</description></item>
   <item><title>Ratres 0.3.0: etichete cu cod QR, import și export</title><link>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-3-0.html</link><guid>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-3-0.html</guid>
     <pubDate>Sat, 05 Dec 2026 08:00:00 +0200</pubDate><description>Etichete pentru cutii, lista în ZIP, CSV sau JSON, tipărirea ei și ordine mai ușor de ținut.</description></item>
   <item><title>Ratres 0.2.1: „cutia 2” înseamnă Cutia 2</title><link>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-2-1.html</link><guid>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-2-1.html</guid>
