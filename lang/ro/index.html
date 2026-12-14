@@ -25,8 +25,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../assets/fonts/rs-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/fs-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/style.css?v=bce76fe12d">
-<script src="../../assets/js/main.js?v=b618db83d2" defer></script>
+<link rel="stylesheet" href="../../assets/css/style.css?v=ea2006ea28">
+<script src="../../assets/js/main.js?v=01c6a3f4d6" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ratres", "operatingSystem": "Linux", "applicationCategory": "UtilitiesApplication", "description": "Catalogul personal pentru cei care țin la lucrurile lor: fiecare piesă, cablu și sculă, cu poza, starea și locul exact. Liber, pentru Linux, fără cont.", "url": "https://ratres.thinkopen.ro/lang/ro/", "image": "https://ratres.thinkopen.ro/assets/img/og-ro.jpg", "softwareVersion": "0.5.0", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
@@ -40,85 +40,163 @@
   </div>
 </header>
 <main id="continut">
-<div class="w">
-  <section class="erou">
-    <div>
-      <span class="semn mono">Catalog personal pentru Linux</span>
-      <h1>Tot ce ai. <em>Exact unde <span class="nw">l-ai lăsat.</span></em></h1>
-      <p class="lead">Pentru cei care țin la lucrurile lor. Piese, cabluri, scule: fiecare are fișa lui, cu poză, stare și locul exact.</p>
-      <div class="butoane"><a class="btn p" href="#instalare">Instalează Ratres</a><a class="btn s" href="#registru">Vezi registrul</a></div>
+<div class="acasa">
+<div class="w erou">
+  <div>
+    <p class="supra apare">Catalog personal pentru Linux</p>
+    <h1 class="apare i1">Tot ce ai. <span class="accent">Exact unde <span class="nw">l-ai lăsat.</span></span></h1>
+    <p class="lead apare i2">Pentru cei care țin la lucrurile lor. Piese, cabluri, scule: fiecare lucru are fișa lui, cu poză, cu starea în care se află și cu locul unde îl găsești.</p>
+    <div class="actiuni apare i3"><a class="buton" href="#instalare">Instalează Ratres</a><a class="buton al2" href="#ce-face">Vezi ce face</a></div>
+    <div class="repede apare i4"><span>Gratuit și open source</span><span>Fără cont</span><span>Merge și fără internet</span></div>
+  </div>
+  <div class="demo apare i2">
+    <div class="bara">
+      <label class="camp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
+        <input id="cauta" type="search" placeholder="Încearcă: ssd, cutia 2, de reparat" autocomplete="off" spellcheck="false" aria-label="Caută în lista de exemplu" aria-controls="lista">
+      </label>
     </div>
-    <div class="cauta" role="img" aria-label="Exemplu: căutarea „ssd”">
-      <div class="camp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="scris mono">ssd</span></div>
-      <div class="rez-cap mono"><span>3 rezultate</span><span>toate în Cutia 1</span></div>
-        <div class="rez"><img src="../../assets/img/lucruri/ssd.webp" width="52" height="52" alt=""><div><b>SSD Samsung 870 EVO 1 TB</b><small>Componente › SSD-uri</small></div><span class="loc mono">Cutia 1</span><span class="st nou mono">Nou × 2</span></div>
-        <div class="rez"><img src="../../assets/img/lucruri/nvme.webp" width="52" height="52" alt=""><div><b>SSD NVMe Kingston NV2 500 GB</b><small>Componente › SSD-uri</small></div><span class="loc mono">Cutia 1</span><span class="st fol mono">Folosit</span></div>
-        <div class="rez"><img src="../../assets/img/lucruri/ssd.webp" width="52" height="52" alt=""><div><b>SSD Crucial MX500 250 GB</b><small>Componente › SSD-uri</small></div><span class="loc mono">Cutia 1</span><span class="st fol mono">Folosit</span></div>
-    </div>
-  </section>
+    <div class="sugestii">Încearcă: <button type="button">ssd</button><button type="button">cutia 2</button><button type="button">de reparat</button><button type="button">cablu</button></div>
+    <p class="rezumat" id="rezumat" aria-live="polite" data-total="{n} lucruri în lista de exemplu" data-zero="Niciun rezultat" data-unu="1 rezultat" data-mai="{n} rezultate" data-intr=", în {loc}" data-toate=", toate în {loc}" data-locuri=", în {n} locuri">16 lucruri în lista de exemplu</p>
+    <ul class="lista" id="lista" data-gol="Încearcă «cutia 1» sau «nou».">
+      <li data-loc="Cutia 1"><img src="../../assets/img/lucruri/ssd.webp" width="40" height="40" alt=""><div><b>SSD Samsung 870 EVO 1 TB</b><small>Cutia 1 · Componente › SSD-uri</small></div><span class="dr"><span class="stare s-nou">Nou</span><span class="cate">× 2</span></span></li>
+      <li data-loc="Cutia 1"><img src="../../assets/img/lucruri/nvme.webp" width="40" height="40" alt=""><div><b>SSD NVMe Kingston NV2 500 GB</b><small>Cutia 1 · Componente › SSD-uri</small></div><span class="dr"><span class="stare s-folosit">Folosit</span></span></li>
+      <li data-loc="Cutia 1"><img src="../../assets/img/lucruri/ssd.webp" width="40" height="40" alt=""><div><b>SSD Crucial MX500 250 GB</b><small>Cutia 1 · Componente › SSD-uri</small></div><span class="dr"><span class="stare s-folosit">Folosit</span></span></li>
+      <li data-loc="Cutia 1"><img src="../../assets/img/lucruri/hdd.webp" width="40" height="40" alt=""><div><b>HDD WD Blue 2 TB</b><small>Cutia 1 · Componente › HDD-uri</small></div><span class="dr"><span class="stare s-folosit">Folosit</span><span class="cate">× 3</span></span></li>
+      <li data-loc="Cutia 1"><img src="../../assets/img/lucruri/hdd.webp" width="40" height="40" alt=""><div><b>HDD Seagate Barracuda 1 TB</b><small>Cutia 1 · Componente › HDD-uri</small></div><span class="dr"><span class="stare s-defect">Defect</span></span></li>
+      <li data-loc="Cutia 2"><img src="../../assets/img/lucruri/ram.webp" width="40" height="40" alt=""><div><b>RAM DDR3 4 GB</b><small>Cutia 2 · Componente › Memorie RAM</small></div><span class="dr"><span class="stare s-vandut">De vândut</span><span class="cate">× 6</span></span></li>
+      <li data-loc="Cutia 2"><img src="../../assets/img/lucruri/ram.webp" width="40" height="40" alt=""><div><b>RAM DDR4 8 GB</b><small>Cutia 2 · Componente › Memorie RAM</small></div><span class="dr"><span class="stare s-folosit">Folosit</span><span class="cate">× 4</span></span></li>
+      <li data-loc="Cutia 2"><img src="../../assets/img/lucruri/ram.webp" width="40" height="40" alt=""><div><b>RAM DDR4 SO-DIMM</b><small>Cutia 2 · Componente › Memorie RAM</small></div><span class="dr"><span class="stare s-nou">Nou</span><span class="cate">× 2</span></span></li>
+      <li data-loc="Raftul de sus"><img src="../../assets/img/lucruri/gpu.webp" width="40" height="40" alt=""><div><b>Placă video GTX 1060 6 GB</b><small>Raftul de sus · Componente › Plăci video</small></div><span class="dr"><span class="stare s-reparat">De reparat</span></span></li>
+      <li data-loc="Cutia 3"><img src="../../assets/img/lucruri/cat6.webp" width="40" height="40" alt=""><div><b>Cablu de rețea Cat6 5 m</b><small>Cutia 3 · Cabluri › Rețea</small></div><span class="dr"><span class="stare s-nou">Nou</span><span class="cate">× 7</span></span></li>
+      <li data-loc="Cutia 3"><img src="../../assets/img/lucruri/cat6.webp" width="40" height="40" alt=""><div><b>Cablu HDMI 2 m</b><small>Cutia 3 · Cabluri › HDMI</small></div><span class="dr"><span class="stare s-folosit">Folosit</span><span class="cate">× 4</span></span></li>
+      <li data-loc="Cutia 3"><img src="../../assets/img/lucruri/cat6.webp" width="40" height="40" alt=""><div><b>Cablu USB-A la micro-USB</b><small>Cutia 3 · Cabluri › USB</small></div><span class="dr"><span class="stare s-folosit">Folosit</span><span class="cate">× 8</span></span></li>
+      <li data-loc="Sertarul biroului"><img src="../../assets/img/lucruri/cat6.webp" width="40" height="40" alt=""><div><b>Cablu USB-C la USB-C</b><small>Sertarul biroului · Cabluri › USB</small></div><span class="dr"><span class="stare s-nou">Nou</span><span class="cate">× 5</span></span></li>
+      <li data-loc="Debara"><img src="../../assets/img/lucruri/cat6.webp" width="40" height="40" alt=""><div><b>Prelungitor cu 5 prize</b><small>Debara · Cabluri › Alimentare</small></div><span class="dr"><span class="stare s-folosit">Folosit</span><span class="cate">× 2</span></span></li>
+      <li data-loc="Sertarul biroului"><img src="../../assets/img/lucruri/surubelnite.webp" width="40" height="40" alt=""><div><b>Set de șurubelnițe de precizie</b><small>Sertarul biroului · Scule › De mână</small></div><span class="dr"><span class="stare s-folosit">Folosit</span></span></li>
+      <li data-loc="Debara"><img src="../../assets/img/lucruri/bormasina.webp" width="40" height="40" alt=""><div><b>Bormașină cu acumulator</b><small>Debara · Scule › Electrice</small></div><span class="dr"><span class="stare s-folosit">Folosit</span></span></li>
+    </ul>
+  </div>
 </div>
 
-<section class="sect">
-  <div class="w doua">
-    <div>
-      <h2>Lista ta, în siguranță.</h2>
-      <p class="intro">Totul stă într-un singur dosar pe calculatorul tău. La fiecare salvare se face și o copie de siguranță. Ca să-ți muți lista pe alt calculator, copiezi dosarul.</p>
+<section class="fereastra-zona">
+  <div class="w">
+    <div class="cap">
+      <div class="apare"><p class="supra">01 Fereastra</p><h2>Totul la vedere, într-o singură fereastră.</h2></div>
+      <p class="apare i1">Categoriile sunt în stânga, lista la mijloc, iar fișa lucrului ales în dreapta. Poți face orice și doar din tastatură.</p>
     </div>
-    <div class="arbore mono">
-      <b>~/.ratres/</b><br>
-      ├── products.json<br><span class="c">│&nbsp;&nbsp;&nbsp;# lista ta, salvată la fiecare schimbare</span><br>
-      ├── products.json.bak<br><span class="c">│&nbsp;&nbsp;&nbsp;# copia de siguranță, folosită la nevoie</span><br>
-      └── images/<br><span class="c">&nbsp;&nbsp;&nbsp;&nbsp;# pozele lucrurilor tale</span>
+    <div class="scena">
+      <div class="pe-raft">
+        <img src="../../assets/img/ro/fereastra-2000.webp" srcset="../../assets/img/ro/fereastra-1000.webp 1000w, ../../assets/img/ro/fereastra-2000.webp 2000w" sizes="(max-width: 1200px) 100vw, 1120px" width="2000" height="1258" alt="Fereastra Ratres: categoriile în stânga, lista lucrurilor la mijloc și fișa unui HDD în dreapta" loading="lazy">
+        <div class="polita" aria-hidden="true"></div>
+        <div class="agatata" aria-hidden="true"><span>Cutia 1</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sect" id="registru">
+<section class="dale-zona" id="ce-face">
   <div class="w">
-    <div class="doua cap">
-      <h2>Fiecare lucru are rândul lui.</h2>
-      <p class="intro">Un registru ținut ca la carte: ce ai, unde stă, în ce stare e și câte bucăți sunt. Îl completezi o dată și îl ai mereu la îndemână.</p>
+    <p class="supra apare">02 Ce face</p>
+    <h2 class="apare">Întrebările pe care nu ți le mai pui.</h2>
+    <p class="apare">Un atelier bun se recunoaște după ordine, iar Ratres o ține în locul tău.</p>
+    <div class="dale">
+      <article class="dala d1 apare">
+        <div class="tag">Etichete cu cod QR</div>
+        <h3>„Ce e în cutia de pe dulap?”</h3>
+        <p>Tipărești etichete pentru cutii, rafturi sau sertare și le lipești pe ele. Scanezi codul cu telefonul și vezi ce e înăuntru, fără să dai jos cutia.</p>
+        <div class="jos-dala"><img src="../../assets/img/ro/etichete-noi-719.webp" width="719" height="255" alt="O foaie cu etichete Ratres, fiecare cu numele locului și un cod QR" loading="lazy"></div>
+      </article>
+      <article class="dala d2 apare i1">
+        <div class="tag">Stare</div>
+        <h3>„Îl mai păstrez?”</h3>
+        <p>Fiecare lucru are o stare, așa că vezi dintr-o privire ce merită păstrat, reparat sau vândut.</p>
+        <div class="jos-dala stari-col"><span class="stare s-nou">Nou</span><span class="stare s-folosit">Folosit</span><span class="stare s-reparat">De reparat</span><span class="stare s-defect">Defect</span><span class="stare s-vandut">De vândut</span></div>
+      </article>
+      <article class="dala d3 apare">
+        <div class="tag">Mutări</div>
+        <h3>„Am mutat totul în altă cutie.”</h3>
+        <p>Alegi mai multe lucruri și le muți pe toate deodată. Dacă greșești, Ctrl+Z anulează mutarea.</p>
+      </article>
+      <article class="dala d4 apare i1">
+        <div class="tag">Import și export</div>
+        <h3>„Vreau lista și în Excel.”</h3>
+        <p>Scoți lista în CSV, ca s-o deschizi în Excel, sau într-o arhivă ZIP cu tot cu poze. O poți aduce oricând înapoi.</p>
+        <div class="jos-dala formate"><span>ZIP</span><span>CSV</span><span>JSON</span></div>
+      </article>
+      <article class="dala d5 apare i2">
+        <div class="tag">Siguranță</div>
+        <h3>„Și dacă se strică ceva?”</h3>
+        <p>Totul stă în dosarul tău, într-un fișier simplu, alături de o copie de siguranță.</p>
+        <div class="jos-dala cod">~/.ratres/
+├── products.json
+├── products.json.bak <span class="c"># copia</span>
+└── images/</div>
+      </article>
+      <article class="dala d6 apare">
+        <div class="tag">Registrul</div>
+        <h3>Fiecare lucru are rândul lui.</h3>
+        <p>Ce ai, unde stă, în ce stare e și câte bucăți sunt. Îl completezi o singură dată și apoi ai totul la îndemână.</p>
+        <div class="registru-cutie">
+          <table class="registru" aria-label="Exemplu de registru">
+            <thead><tr><th>Nr.</th><th>Lucru</th><th>Locație</th><th>Stare</th><th>Buc.</th></tr></thead>
+            <tbody>
+            <tr><td>001</td><td>HDD WD Blue 2 TB</td><td>Cutia 1</td><td><span class="stare s-folosit">Folosit</span></td><td>3</td></tr>
+            <tr><td>002</td><td>RAM DDR3 4 GB</td><td>Cutia 2</td><td><span class="stare s-vandut">De vândut</span></td><td>6</td></tr>
+            <tr><td>003</td><td>Placă video GTX 1060 6 GB</td><td>Raftul de sus</td><td><span class="stare s-reparat">De reparat</span></td><td>1</td></tr>
+            <tr><td>004</td><td>Cablu de rețea Cat6 5 m</td><td>Cutia 3</td><td><span class="stare s-nou">Nou</span></td><td>7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
     </div>
-    <table class="registru" aria-label="Exemplu de registru">
-      <thead><tr><th class="nr">Nr.</th><th>Lucru</th><th>Locație</th><th class="col-st">Stare</th><th class="buc">Buc.</th></tr></thead>
-      <tbody>
-          <tr><td class="nr">001</td><td class="lucru"><img src="../../assets/img/lucruri/hdd.webp" width="52" height="52" alt="">HDD WD Blue 2 TB</td><td><span class="loc mono">Cutia 1</span></td><td class="col-st"><span class="st fol mono">Folosit</span></td><td class="buc">3</td></tr>
-          <tr><td class="nr">002</td><td class="lucru"><img src="../../assets/img/lucruri/ram.webp" width="52" height="52" alt="">RAM DDR3 4 GB</td><td><span class="loc mono">Cutia 2</span></td><td class="col-st"><span class="st vand mono">De vândut</span></td><td class="buc">6</td></tr>
-          <tr><td class="nr">003</td><td class="lucru"><img src="../../assets/img/lucruri/gpu.webp" width="52" height="52" alt="">Placă video GTX 1060 6 GB</td><td><span class="loc mono">Raftul de sus</span></td><td class="col-st"><span class="st rep mono">De reparat</span></td><td class="buc">1</td></tr>
-          <tr><td class="nr">004</td><td class="lucru"><img src="../../assets/img/lucruri/cat6.webp" width="52" height="52" alt="">Cablu de rețea Cat6 5 m</td><td><span class="loc mono">Cutia 3</span></td><td class="col-st"><span class="st nou mono">Nou</span></td><td class="buc">7</td></tr>
-          <tr><td class="nr">005</td><td class="lucru"><img src="../../assets/img/lucruri/surubelnite.webp" width="52" height="52" alt="">Set de șurubelnițe de precizie</td><td><span class="loc mono">Sertarul biroului</span></td><td class="col-st"><span class="st fol mono">Folosit</span></td><td class="buc">1</td></tr>
-          <tr><td class="nr">006</td><td class="lucru"><img src="../../assets/img/lucruri/hdd.webp" width="52" height="52" alt="">HDD Seagate Barracuda 1 TB</td><td><span class="loc mono">Cutia 1</span></td><td class="col-st"><span class="st def mono">Defect</span></td><td class="buc">1</td></tr>
-          <tr><td class="nr">007</td><td class="lucru"><img src="../../assets/img/lucruri/bormasina.webp" width="52" height="52" alt="">Bormașină cu acumulator</td><td><span class="loc mono">Debara</span></td><td class="col-st"><span class="st fol mono">Folosit</span></td><td class="buc">1</td></tr>
-      </tbody>
-    </table>
   </div>
 </section>
 
-<section class="sect intrebari-s">
+<section class="stiri-zona">
   <div class="w">
-    <span class="banda t">Fără să cauți prin cutii</span>
-    <h2>Întrebările pe care<br>nu ți le mai pui.</h2>
-    <p class="intro">Un atelier bun se recunoaște după ordine. Ratres o ține pentru tine.</p>
-    <div class="intrebari">
-      <div><span class="nr">01</span><h3>„Unde am pus SSD-urile?”</h3><p>Scrii «ssd» și ai răspunsul înainte să termini cuvântul: modelul, cutia și câte bucăți ai. Merge cu diacritice sau fără.</p>
-        <div class="mic"><div class="cmd"><b>›</b> ssd <span>→ 3 în Cutia 1</span></div></div></div>
-      <div><span class="nr">02</span><h3>„Ce e în Cutia 2?”</h3><p>Cutiile, rafturile și sertarele au fiecare lista lor. Știi ce e înăuntru fără să cobori nimic de pe dulap.</p>
-        <div class="mic"><div class="cmd"><b>›</b> cutia 2 <span>→ 5 lucruri</span></div></div></div>
-      <div><span class="nr">03</span><h3>„Îl mai păstrez?”</h3><p>Fiecare lucru își poartă starea ca pe o etichetă, așa că hotărăști repede ce păstrezi.</p>
-        <div class="mic"><span class="st nou mono">Nou</span><span class="st fol mono">Folosit</span><span class="st rep mono">De reparat</span><span class="st def mono">Defect</span><span class="st vand mono">De vândut</span></div></div>
+    <div class="stanga apare">
+      <p class="supra">03 Știri</p>
+      <h2>Ce e nou în sertare.</h2>
+      <p>Fiecare versiune are sertarul ei. Trage de unul ca să vezi ce s-a schimbat.</p>
+      <a class="buton al2" href="stiri.html">Toate știrile</a>
+    </div>
+    <div class="comoda apare i1">
+      <details class="sertar" open>
+        <summary><span class="rama"><b>0.5.0</b></span><span><span class="tit">O copie a unui lucru, cu o tastă</span><span class="cand">11 decembrie 2026 · cea mai nouă</span></span><span class="maner" aria-hidden="true"></span></summary>
+        <div class="tava"><div><p>Ctrl+D face o copie cu toate câmpurile și poza, gata să-i schimbi numele; merge și cu mai multe lucruri deodată.</p><p><a href="stiri/ratres-0-5-0.html">Citește știrea →</a></p></div><img src="../../assets/img/ro/copie-719.webp" width="719" height="452" alt="Fereastra Ratres cu o copie a unui SSD: în listă originalul și copia, în dreapta numele „SSD Crucial MX500 250 GB (copie)” gata de schimbat" loading="lazy"></div>
+      </details>
+      <details class="sertar">
+        <summary><span class="rama"><b>0.4.0</b></span><span><span class="tit">Mai multe lucruri deodată, etichete pe categorii</span><span class="cand">11 decembrie 2026</span></span><span class="maner" aria-hidden="true"></span></summary>
+        <div class="tava"><div><p>Schimbi sau muți mai multe lucruri dintr-odată, etichete și fără locații, categorii care se strâng și o căutare mai precisă.</p><p><a href="stiri/ratres-0-4-0.html">Citește știrea →</a></p></div><img src="../../assets/img/ro/mai-multe-719.webp" width="719" height="452" alt="Fereastra Ratres cu trei lucruri alese în listă și, în dreapta, panoul care le schimbă pe toate" loading="lazy"></div>
+      </details>
+      <details class="sertar">
+        <summary><span class="rama"><b>0.3.0</b></span><span><span class="tit">Etichete cu cod QR, import și export</span><span class="cand">5 decembrie 2026</span></span><span class="maner" aria-hidden="true"></span></summary>
+        <div class="tava"><div><p>Etichete pentru cutii, lista în ZIP, CSV sau JSON, tipărirea ei și ordine mai ușor de ținut.</p><p><a href="stiri/ratres-0-3-0.html">Citește știrea →</a></p></div><img src="../../assets/img/ro/etichete-719.webp" width="719" height="254" alt="Două etichete tipărite: Cutia 1 și Cutia 2, fiecare cu un cod QR și cu ce e înăuntru" loading="lazy"></div>
+      </details>
     </div>
   </div>
 </section>
 
 <section class="final" id="instalare">
   <div class="w">
-    <span class="banda">Începe de azi</span>
-    <h2>Fă ordine<br>o singură dată.</h2>
-    <p class="intro">De acum încolo doar întrebi, iar Ratres îți răspunde.</p>
-    <div class="butoane"><a class="btn p" href="https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Ratres.flatpakref">Instalează Ratres</a><a class="btn s" href="https://github.com/ThinkRoot99/Ratres/releases/download/v0.5.0/Ratres-0.5.0-x86_64.AppImage">Descarcă AppImage</a></div>
-    <p class="nota">Versiunea 0.5.0, pentru Debian, Ubuntu, Fedora, openSUSE, Arch și altele. Pașii sunt în <a href="documentatie.html#instalare">documentație</a>.</p>
+    <div class="apare">
+      <p class="supra">04 Începe azi</p>
+      <h2>Fă ordine o singură dată.</h2>
+      <p>Apoi doar întrebi, iar Ratres îți spune unde e fiecare lucru.</p>
+      <p class="mic-t">Versiunea 0.5.0 merge pe Debian, Ubuntu, Fedora, openSUSE, Arch și alte distribuții. Pașii de instalare sunt în <a href="documentatie.html#instalare">documentație</a>.</p>
+    </div>
+    <div class="terminal apare i1">
+      <div class="cap-t" aria-hidden="true"><i></i><i></i><i></i>&nbsp;Terminal</div>
+      <div class="corp">
+        <div class="c"># Instalează Ratres din depozitul ThinkOpen</div>
+        <div class="rand-cmd"><code><span class="p" aria-hidden="true">$ </span>flatpak install --user https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Ratres.flatpakref</code><button class="copiaza" type="button" data-cmd="flatpak install --user https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Ratres.flatpakref" data-copiat="Copiat" hidden>Copiază</button></div>
+        <div class="alt"><span>Sau fără terminal:</span><span><a class="buton mic" href="https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Ratres.flatpakref">Instalează Ratres</a><a class="buton mic al2" href="https://github.com/ThinkRoot99/Ratres/releases/download/v0.5.0/Ratres-0.5.0-x86_64.AppImage">Descarcă AppImage</a></span></div>
+      </div>
+    </div>
   </div>
 </section>
+</div>
 
 </main>
 <footer>

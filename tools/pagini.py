@@ -224,9 +224,28 @@ def citeste(nume):
     return open(os.path.join(C, nume), encoding="utf-8").read()
 
 
+def sertare(lang):
+    """Ultimele trei știri, ca sertare pe prima pagină: versiunea pe plăcuță, titlul, data, rezumatul și prima poză."""
+    n = 0 if lang == "en" else 1
+    out = []
+    for i, (d, s, v) in enumerate([x for x in STIRI if lang in x[2]][:3]):
+        titlu, rezumat, corp = v[lang]
+        m = re.match(r"Ratres ([\d.]+): (.*)", titlu)
+        ver, tit = (m.group(1), m.group(2)[:1].upper() + m.group(2)[1:]) if m else ("", titlu)
+        cand = data_frumoasa(d, lang) + (" · " + ("latest", "cea mai nouă")[n] if i == 0 else "")
+        poza = re.search(r'<img src="([^"]+)"[^>]*?width="(\d+)" height="(\d+)" alt="([^"]*)"', corp)
+        img = f'<img src="{poza.group(1)}" width="{poza.group(2)}" height="{poza.group(3)}" alt="{poza.group(4)}" loading="lazy">' if poza else ""
+        citeste_tot = ("Read more →", "Citește știrea →")[n]
+        out.append(f'''      <details class="sertar"{" open" if i == 0 else ""}>
+        <summary><span class="rama"><b>{ver}</b></span><span><span class="tit">{tit}</span><span class="cand">{cand}</span></span><span class="maner" aria-hidden="true"></span></summary>
+        <div class="tava{"" if img else " fara-poza"}"><div><p>{rezumat}</p><p><a href="{{L:stire:{s}}}">{citeste_tot}</a></p></div>{img}</div>
+      </details>''')
+    return "\n".join(out)
+
+
 def main():
     for lang in ("en", "ro"):
-        pagina(lang, "home", citeste(f"home.{lang}.html"), *TEXTE["home"][lang], lata=True)
+        pagina(lang, "home", citeste(f"home.{lang}.html").replace("{SERTARE}", sertare(lang)), *TEXTE["home"][lang], lata=True)
         pagina(lang, "docs", citeste(f"docs.{lang}.html"), *TEXTE["docs"][lang])
         pagina(lang, "privacy", citeste(f"privacy.{lang}.html"), *TEXTE["privacy"][lang])
         # știrile: lista și câte o pagină

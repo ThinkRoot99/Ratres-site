@@ -25,8 +25,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/rs-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fs-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=bce76fe12d">
-<script src="assets/js/main.js?v=b618db83d2" defer></script>
+<link rel="stylesheet" href="assets/css/style.css?v=ea2006ea28">
+<script src="assets/js/main.js?v=01c6a3f4d6" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ratres", "operatingSystem": "Linux", "applicationCategory": "UtilitiesApplication", "description": "The personal catalogue for people who care about their things: every part, cable and tool, with its picture, its state and its exact place. Free, for Linux, no account.", "url": "https://ratres.thinkopen.ro/", "image": "https://ratres.thinkopen.ro/assets/img/og-en.jpg", "softwareVersion": "0.5.0", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
@@ -40,85 +40,163 @@
   </div>
 </header>
 <main id="continut">
-<div class="w">
-  <section class="erou">
-    <div>
-      <span class="semn mono">A personal catalogue for Linux</span>
-      <h1>Everything you own. <em>Exactly where you <span class="nw">left it.</span></em></h1>
-      <p class="lead">For people who care about their things. Parts, cables, tools: each one gets its own card, with a picture, its state and its exact place.</p>
-      <div class="butoane"><a class="btn p" href="#install">Install Ratres</a><a class="btn s" href="#registru">See the register</a></div>
+<div class="acasa">
+<div class="w erou">
+  <div>
+    <p class="supra apare">A personal catalogue for Linux</p>
+    <h1 class="apare i1">Everything you own. <span class="accent">Exactly where you <span class="nw">left it.</span></span></h1>
+    <p class="lead apare i2">For people who care about their things. Parts, cables, tools: every item gets its own card, with a picture, the state it is in and the place where you will find it.</p>
+    <div class="actiuni apare i3"><a class="buton" href="#install">Install Ratres</a><a class="buton al2" href="#what-it-does">See what it does</a></div>
+    <div class="repede apare i4"><span>Free and open source</span><span>No account</span><span>Works offline too</span></div>
+  </div>
+  <div class="demo apare i2">
+    <div class="bara">
+      <label class="camp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
+        <input id="cauta" type="search" placeholder="Try: ssd, box 2, to repair" autocomplete="off" spellcheck="false" aria-label="Search the example list" aria-controls="lista">
+      </label>
     </div>
-    <div class="cauta" role="img" aria-label="Example: searching for "ssd"">
-      <div class="camp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="scris mono">ssd</span></div>
-      <div class="rez-cap mono"><span>3 results</span><span>all in Box 1</span></div>
-        <div class="rez"><img src="assets/img/lucruri/ssd.webp" width="52" height="52" alt=""><div><b>Samsung 870 EVO 1 TB SSD</b><small>Components › SSDs</small></div><span class="loc mono">Box 1</span><span class="st nou mono">New × 2</span></div>
-        <div class="rez"><img src="assets/img/lucruri/nvme.webp" width="52" height="52" alt=""><div><b>Kingston NV2 500 GB NVMe SSD</b><small>Components › SSDs</small></div><span class="loc mono">Box 1</span><span class="st fol mono">Used</span></div>
-        <div class="rez"><img src="assets/img/lucruri/ssd.webp" width="52" height="52" alt=""><div><b>Crucial MX500 250 GB SSD</b><small>Components › SSDs</small></div><span class="loc mono">Box 1</span><span class="st fol mono">Used</span></div>
-    </div>
-  </section>
+    <div class="sugestii">Try: <button type="button">ssd</button><button type="button">box 2</button><button type="button">to repair</button><button type="button">cable</button></div>
+    <p class="rezumat" id="rezumat" aria-live="polite" data-total="{n} items in the example list" data-zero="No results" data-unu="1 result" data-mai="{n} results" data-intr=", in {loc}" data-toate=", all in {loc}" data-locuri=", in {n} places">16 items in the example list</p>
+    <ul class="lista" id="lista" data-gol="Try &quot;box 1&quot; or &quot;new&quot;.">
+      <li data-loc="Box 1"><img src="assets/img/lucruri/ssd.webp" width="40" height="40" alt=""><div><b>Samsung 870 EVO 1 TB SSD</b><small>Box 1 · Components › SSDs</small></div><span class="dr"><span class="stare s-nou">New</span><span class="cate">× 2</span></span></li>
+      <li data-loc="Box 1"><img src="assets/img/lucruri/nvme.webp" width="40" height="40" alt=""><div><b>Kingston NV2 500 GB NVMe SSD</b><small>Box 1 · Components › SSDs</small></div><span class="dr"><span class="stare s-folosit">Used</span></span></li>
+      <li data-loc="Box 1"><img src="assets/img/lucruri/ssd.webp" width="40" height="40" alt=""><div><b>Crucial MX500 250 GB SSD</b><small>Box 1 · Components › SSDs</small></div><span class="dr"><span class="stare s-folosit">Used</span></span></li>
+      <li data-loc="Box 1"><img src="assets/img/lucruri/hdd.webp" width="40" height="40" alt=""><div><b>WD Blue 2 TB hard drive</b><small>Box 1 · Components › Hard drives</small></div><span class="dr"><span class="stare s-folosit">Used</span><span class="cate">× 3</span></span></li>
+      <li data-loc="Box 1"><img src="assets/img/lucruri/hdd.webp" width="40" height="40" alt=""><div><b>Seagate Barracuda 1 TB hard drive</b><small>Box 1 · Components › Hard drives</small></div><span class="dr"><span class="stare s-defect">Broken</span></span></li>
+      <li data-loc="Box 2"><img src="assets/img/lucruri/ram.webp" width="40" height="40" alt=""><div><b>4 GB DDR3 RAM</b><small>Box 2 · Components › RAM</small></div><span class="dr"><span class="stare s-vandut">To sell</span><span class="cate">× 6</span></span></li>
+      <li data-loc="Box 2"><img src="assets/img/lucruri/ram.webp" width="40" height="40" alt=""><div><b>8 GB DDR4 RAM</b><small>Box 2 · Components › RAM</small></div><span class="dr"><span class="stare s-folosit">Used</span><span class="cate">× 4</span></span></li>
+      <li data-loc="Box 2"><img src="assets/img/lucruri/ram.webp" width="40" height="40" alt=""><div><b>DDR4 SO-DIMM RAM</b><small>Box 2 · Components › RAM</small></div><span class="dr"><span class="stare s-nou">New</span><span class="cate">× 2</span></span></li>
+      <li data-loc="Top shelf"><img src="assets/img/lucruri/gpu.webp" width="40" height="40" alt=""><div><b>GTX 1060 6 GB graphics card</b><small>Top shelf · Components › Graphics cards</small></div><span class="dr"><span class="stare s-reparat">To repair</span></span></li>
+      <li data-loc="Box 3"><img src="assets/img/lucruri/cat6.webp" width="40" height="40" alt=""><div><b>Cat6 network cable, 5 m</b><small>Box 3 · Cables › Network</small></div><span class="dr"><span class="stare s-nou">New</span><span class="cate">× 7</span></span></li>
+      <li data-loc="Box 3"><img src="assets/img/lucruri/cat6.webp" width="40" height="40" alt=""><div><b>HDMI cable, 2 m</b><small>Box 3 · Cables › HDMI</small></div><span class="dr"><span class="stare s-folosit">Used</span><span class="cate">× 4</span></span></li>
+      <li data-loc="Box 3"><img src="assets/img/lucruri/cat6.webp" width="40" height="40" alt=""><div><b>USB-A to micro-USB cable</b><small>Box 3 · Cables › USB</small></div><span class="dr"><span class="stare s-folosit">Used</span><span class="cate">× 8</span></span></li>
+      <li data-loc="Desk drawer"><img src="assets/img/lucruri/cat6.webp" width="40" height="40" alt=""><div><b>USB-C to USB-C cable</b><small>Desk drawer · Cables › USB</small></div><span class="dr"><span class="stare s-nou">New</span><span class="cate">× 5</span></span></li>
+      <li data-loc="Storage room"><img src="assets/img/lucruri/cat6.webp" width="40" height="40" alt=""><div><b>Power strip with 5 sockets</b><small>Storage room · Cables › Power</small></div><span class="dr"><span class="stare s-folosit">Used</span><span class="cate">× 2</span></span></li>
+      <li data-loc="Desk drawer"><img src="assets/img/lucruri/surubelnite.webp" width="40" height="40" alt=""><div><b>Precision screwdriver set</b><small>Desk drawer · Tools › Hand tools</small></div><span class="dr"><span class="stare s-folosit">Used</span></span></li>
+      <li data-loc="Storage room"><img src="assets/img/lucruri/bormasina.webp" width="40" height="40" alt=""><div><b>Cordless drill</b><small>Storage room · Tools › Power tools</small></div><span class="dr"><span class="stare s-folosit">Used</span></span></li>
+    </ul>
+  </div>
 </div>
 
-<section class="sect">
-  <div class="w doua">
-    <div>
-      <h2>Your list, kept safe.</h2>
-      <p class="intro">Everything lives in a single folder on your computer. Every save also makes a backup. To move your list to another computer, you copy the folder.</p>
+<section class="fereastra-zona">
+  <div class="w">
+    <div class="cap">
+      <div class="apare"><p class="supra">01 The window</p><h2>Everything in view, in a single window.</h2></div>
+      <p class="apare i1">Categories on the left, the list in the middle and the card of the selected item on the right. You can do everything from the keyboard, too.</p>
     </div>
-    <div class="arbore mono">
-      <b>~/.ratres/</b><br>
-      ├── products.json<br><span class="c">│&nbsp;&nbsp;&nbsp;# your list, saved at every change</span><br>
-      ├── products.json.bak<br><span class="c">│&nbsp;&nbsp;&nbsp;# the backup, used when needed</span><br>
-      └── images/<br><span class="c">&nbsp;&nbsp;&nbsp;&nbsp;# the pictures of your things</span>
+    <div class="scena">
+      <div class="pe-raft">
+        <img src="assets/img/en/fereastra-2000.webp" srcset="assets/img/en/fereastra-1000.webp 1000w, assets/img/en/fereastra-2000.webp 2000w" sizes="(max-width: 1200px) 100vw, 1120px" width="2000" height="1258" alt="The Ratres window: categories on the left, the list of items in the middle and the card of a hard drive on the right" loading="lazy">
+        <div class="polita" aria-hidden="true"></div>
+        <div class="agatata" aria-hidden="true"><span>Box 1</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sect" id="registru">
+<section class="dale-zona" id="what-it-does">
   <div class="w">
-    <div class="doua cap">
-      <h2>Every item has its own row.</h2>
-      <p class="intro">A register kept properly: what you have, where it is, what state it is in and how many there are. Fill it in once and it is always at hand.</p>
+    <p class="supra apare">02 What it does</p>
+    <h2 class="apare">The questions you stop asking.</h2>
+    <p class="apare">You can tell a good workshop by its order, and Ratres keeps it for you.</p>
+    <div class="dale">
+      <article class="dala d1 apare">
+        <div class="tag">QR code labels</div>
+        <h3>"What's in the box on top of the cupboard?"</h3>
+        <p>Print labels for boxes, shelves or drawers and stick them on. Scan the code with your phone and see what is inside, without taking the box down.</p>
+        <div class="jos-dala"><img src="assets/img/en/etichete-noi-719.webp" width="719" height="255" alt="A sheet of Ratres labels, each with the name of the place and a QR code" loading="lazy"></div>
+      </article>
+      <article class="dala d2 apare i1">
+        <div class="tag">State</div>
+        <h3>"Should I keep it?"</h3>
+        <p>Every item has a state, so you can see at a glance what is worth keeping, repairing or selling.</p>
+        <div class="jos-dala stari-col"><span class="stare s-nou">New</span><span class="stare s-folosit">Used</span><span class="stare s-reparat">To repair</span><span class="stare s-defect">Broken</span><span class="stare s-vandut">To sell</span></div>
+      </article>
+      <article class="dala d3 apare">
+        <div class="tag">Moving</div>
+        <h3>"I've moved everything to another box."</h3>
+        <p>Select several items and move them all at once. If you make a mistake, Ctrl+Z undoes the move.</p>
+      </article>
+      <article class="dala d4 apare i1">
+        <div class="tag">Import and export</div>
+        <h3>"I want the list in Excel too."</h3>
+        <p>Export the list as CSV to open it in Excel, or as a ZIP archive with the pictures included. You can bring it back any time.</p>
+        <div class="jos-dala formate"><span>ZIP</span><span>CSV</span><span>JSON</span></div>
+      </article>
+      <article class="dala d5 apare i2">
+        <div class="tag">Safety</div>
+        <h3>"What if something breaks?"</h3>
+        <p>Everything lives in your own folder, in a plain file, next to a backup.</p>
+        <div class="jos-dala cod">~/.ratres/
+├── products.json
+├── products.json.bak <span class="c"># the backup</span>
+└── images/</div>
+      </article>
+      <article class="dala d6 apare">
+        <div class="tag">The register</div>
+        <h3>Every item has its own row.</h3>
+        <p>What you have, where it is, what state it is in and how many there are. Fill it in once and everything is always at hand.</p>
+        <div class="registru-cutie">
+          <table class="registru" aria-label="Example register">
+            <thead><tr><th>No.</th><th>Item</th><th>Location</th><th>State</th><th>Qty</th></tr></thead>
+            <tbody>
+            <tr><td>001</td><td>WD Blue 2 TB hard drive</td><td>Box 1</td><td><span class="stare s-folosit">Used</span></td><td>3</td></tr>
+            <tr><td>002</td><td>4 GB DDR3 RAM</td><td>Box 2</td><td><span class="stare s-vandut">To sell</span></td><td>6</td></tr>
+            <tr><td>003</td><td>GTX 1060 6 GB graphics card</td><td>Top shelf</td><td><span class="stare s-reparat">To repair</span></td><td>1</td></tr>
+            <tr><td>004</td><td>Cat6 network cable, 5 m</td><td>Box 3</td><td><span class="stare s-nou">New</span></td><td>7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
     </div>
-    <table class="registru" aria-label="Example register">
-      <thead><tr><th class="nr">No.</th><th>Item</th><th>Location</th><th class="col-st">State</th><th class="buc">Qty</th></tr></thead>
-      <tbody>
-          <tr><td class="nr">001</td><td class="lucru"><img src="assets/img/lucruri/hdd.webp" width="52" height="52" alt="">WD Blue 2 TB hard drive</td><td><span class="loc mono">Box 1</span></td><td class="col-st"><span class="st fol mono">Used</span></td><td class="buc">3</td></tr>
-          <tr><td class="nr">002</td><td class="lucru"><img src="assets/img/lucruri/ram.webp" width="52" height="52" alt="">4 GB DDR3 RAM</td><td><span class="loc mono">Box 2</span></td><td class="col-st"><span class="st vand mono">To sell</span></td><td class="buc">6</td></tr>
-          <tr><td class="nr">003</td><td class="lucru"><img src="assets/img/lucruri/gpu.webp" width="52" height="52" alt="">GTX 1060 6 GB graphics card</td><td><span class="loc mono">Top shelf</span></td><td class="col-st"><span class="st rep mono">To repair</span></td><td class="buc">1</td></tr>
-          <tr><td class="nr">004</td><td class="lucru"><img src="assets/img/lucruri/cat6.webp" width="52" height="52" alt="">Cat6 network cable, 5 m</td><td><span class="loc mono">Box 3</span></td><td class="col-st"><span class="st nou mono">New</span></td><td class="buc">7</td></tr>
-          <tr><td class="nr">005</td><td class="lucru"><img src="assets/img/lucruri/surubelnite.webp" width="52" height="52" alt="">Precision screwdriver set</td><td><span class="loc mono">Desk drawer</span></td><td class="col-st"><span class="st fol mono">Used</span></td><td class="buc">1</td></tr>
-          <tr><td class="nr">006</td><td class="lucru"><img src="assets/img/lucruri/hdd.webp" width="52" height="52" alt="">Seagate Barracuda 1 TB hard drive</td><td><span class="loc mono">Box 1</span></td><td class="col-st"><span class="st def mono">Broken</span></td><td class="buc">1</td></tr>
-          <tr><td class="nr">007</td><td class="lucru"><img src="assets/img/lucruri/bormasina.webp" width="52" height="52" alt="">Cordless drill</td><td><span class="loc mono">Storage room</span></td><td class="col-st"><span class="st fol mono">Used</span></td><td class="buc">1</td></tr>
-      </tbody>
-    </table>
   </div>
 </section>
 
-<section class="sect intrebari-s">
+<section class="stiri-zona">
   <div class="w">
-    <span class="banda t">No more digging through boxes</span>
-    <h2>The questions<br>you stop asking.</h2>
-    <p class="intro">You can tell a good workshop by its order. Ratres keeps it for you.</p>
-    <div class="intrebari">
-      <div><span class="nr">01</span><h3>"Where did I put the SSDs?"</h3><p>Type "ssd" and the answer is there before you finish the word: the model, the box and how many you have. With accents or without.</p>
-        <div class="mic"><div class="cmd"><b>›</b> ssd <span>→ 3 in Box 1</span></div></div></div>
-      <div><span class="nr">02</span><h3>"What's in Box 2?"</h3><p>Every box, shelf and drawer has its own list. You know what is inside without taking anything down from the cupboard.</p>
-        <div class="mic"><div class="cmd"><b>›</b> box 2 <span>→ 5 items</span></div></div></div>
-      <div><span class="nr">03</span><h3>"Should I keep it?"</h3><p>Every item wears its state like a label, so you quickly decide what to keep.</p>
-        <div class="mic"><span class="st nou mono">New</span><span class="st fol mono">Used</span><span class="st rep mono">To repair</span><span class="st def mono">Broken</span><span class="st vand mono">To sell</span></div></div>
+    <div class="stanga apare">
+      <p class="supra">03 News</p>
+      <h2>What's new in the drawers.</h2>
+      <p>Every version has its own drawer. Pull one out to see what changed.</p>
+      <a class="buton al2" href="news.html">All news</a>
+    </div>
+    <div class="comoda apare i1">
+      <details class="sertar" open>
+        <summary><span class="rama"><b>0.5.0</b></span><span><span class="tit">A copy of an item, with one key</span><span class="cand">11 December 2026 · latest</span></span><span class="maner" aria-hidden="true"></span></summary>
+        <div class="tava"><div><p>Ctrl+D makes a copy with all the fields and the picture, ready for a new name; it works with several items at once too.</p><p><a href="news/ratres-0-5-0.html">Read more →</a></p></div><img src="assets/img/en/copie-719.webp" width="719" height="452" alt="The Ratres window with a copy of an SSD: the original and the copy in the list, and on the right the name &quot;Crucial MX500 250 GB SSD (copy)&quot; ready to change" loading="lazy"></div>
+      </details>
+      <details class="sertar">
+        <summary><span class="rama"><b>0.4.0</b></span><span><span class="tit">Several items at once, labels by category</span><span class="cand">11 December 2026</span></span><span class="maner" aria-hidden="true"></span></summary>
+        <div class="tava"><div><p>Change or move several items in one go, labels even without locations, categories that collapse and more precise search.</p><p><a href="news/ratres-0-4-0.html">Read more →</a></p></div><img src="assets/img/en/mai-multe-719.webp" width="719" height="452" alt="The Ratres window with three items selected in the list and, on the right, the panel that changes them all" loading="lazy"></div>
+      </details>
+      <details class="sertar">
+        <summary><span class="rama"><b>0.3.0</b></span><span><span class="tit">QR code labels, import and export</span><span class="cand">5 December 2026</span></span><span class="maner" aria-hidden="true"></span></summary>
+        <div class="tava"><div><p>Labels for your boxes, your list as ZIP, CSV or JSON, printing it, and order that is easier to keep.</p><p><a href="news/ratres-0-3-0.html">Read more →</a></p></div><img src="assets/img/en/etichete-719.webp" width="719" height="233" alt="Two printed labels: Box 1 and Box 2, each with a QR code and what is inside" loading="lazy"></div>
+      </details>
     </div>
   </div>
 </section>
 
 <section class="final" id="install">
   <div class="w">
-    <span class="banda">Start today</span>
-    <h2>Tidy up<br>once.</h2>
-    <p class="intro">From then on, you just ask, and Ratres answers.</p>
-    <div class="butoane"><a class="btn p" href="https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Ratres.flatpakref">Install Ratres</a><a class="btn s" href="https://github.com/ThinkRoot99/Ratres/releases/download/v0.5.0/Ratres-0.5.0-x86_64.AppImage">Download the AppImage</a></div>
-    <p class="nota">Version 0.5.0, for Debian, Ubuntu, Fedora, openSUSE, Arch and more. The steps are in the <a href="docs.html#install">docs</a>.</p>
+    <div class="apare">
+      <p class="supra">04 Start today</p>
+      <h2>Tidy up once.</h2>
+      <p>After that, you just ask, and Ratres tells you where everything is.</p>
+      <p class="mic-t">Version 0.5.0 runs on Debian, Ubuntu, Fedora, openSUSE, Arch and other distributions. The installation steps are in the <a href="docs.html#install">docs</a>.</p>
+    </div>
+    <div class="terminal apare i1">
+      <div class="cap-t" aria-hidden="true"><i></i><i></i><i></i>&nbsp;Terminal</div>
+      <div class="corp">
+        <div class="c"># Install Ratres from the ThinkOpen repository</div>
+        <div class="rand-cmd"><code><span class="p" aria-hidden="true">$ </span>flatpak install --user https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Ratres.flatpakref</code><button class="copiaza" type="button" data-cmd="flatpak install --user https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Ratres.flatpakref" data-copiat="Copied" hidden>Copy</button></div>
+        <div class="alt"><span>Or without the terminal:</span><span><a class="buton mic" href="https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Ratres.flatpakref">Install Ratres</a><a class="buton mic al2" href="https://github.com/ThinkRoot99/Ratres/releases/download/v0.5.0/Ratres-0.5.0-x86_64.AppImage">Download the AppImage</a></span></div>
+      </div>
+    </div>
   </div>
 </section>
+</div>
 
 </main>
 <footer>
