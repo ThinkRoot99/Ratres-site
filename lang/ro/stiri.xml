@@ -2,6 +2,8 @@
 <rss version="2.0"><channel>
   <title>Știri Ratres</title><link>https://ratres.thinkopen.ro/lang/ro/stiri.html</link>
   <description>Versiunile noi ale lui Ratres și ce s-a schimbat în ele.</description><language>ro</language>
+  <item><title>Ratres 0.5.1: lista ta, mai bine păzită</title><link>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-5-1.html</link><guid>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-5-1.html</guid>
+    <pubDate>Sun, 20 Dec 2026 08:00:00 +0200</pubDate><description>O versiune de reparații: o salvare care nu reușește se spune, iar importul, exportul și salvarea lucrează mai atent cu fișierele.</description></item>
   <item><title>Ratres 0.5.0: o copie a unui lucru, cu o tastă</title><link>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-5-0.html</link><guid>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-5-0.html</guid>
     <pubDate>Fri, 11 Dec 2026 08:00:00 +0200</pubDate><description>Ctrl+D face o copie cu toate câmpurile și poza, gata să-i schimbi numele; merge și cu mai multe lucruri deodată.</description></item>
   <item><title>Ratres 0.4.0: mai multe lucruri deodată, etichete pe categorii</title><link>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-4-0.html</link><guid>https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-4-0.html</guid>

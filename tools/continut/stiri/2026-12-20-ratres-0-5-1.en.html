@@ -1,0 +1,15 @@
+<!-- titlu: Ratres 0.5.1: your list, better looked after -->
+<!-- rezumat: A version of fixes: a save that fails is now shown, and import, export and saving handle the files more carefully. -->
+<p>Version 0.5.1 does not change how you use Ratres. It fixes a few things that could go wrong with the files, rarely, but without you finding out.</p>
+<figure><img src="{A}assets/img/en/salvare-719.webp" srcset="{A}assets/img/en/salvare-719.webp 719w, {A}assets/img/en/salvare-1438.webp 1438w" sizes="(max-width: 820px) 100vw, 719px" width="719" height="452" alt="The Ratres window with the message &quot;Could not save the list: no permission to write to its folder.&quot; at the bottom, over the list" loading="lazy"></figure>
+<h2>A failed save is shown</h2>
+<p>If the list or the location descriptions cannot be saved, for example when the disk is full or the folder cannot be written to, Ratres tells you with a message at the bottom of the window. Until now, the changes would have been lost without a sign.</p>
+<h2>Files, handled more carefully</h2>
+<ul>
+  <li><strong>Saving</strong> writes the whole list to the disk before it replaces the old file. A power cut right after saving can no longer leave an empty list behind.</li>
+  <li><strong>Importing a list</strong> (<code>products.json</code>) only takes pictures from the list's own folder, not from elsewhere on the disk.</li>
+  <li><strong>A ZIP export</strong> that would be too big stops with a message, instead of writing a broken archive.</li>
+  <li><strong>Importing an archive</strong> no longer unpacks the pictures in a shared folder in <code>/tmp</code>, but in one next to Ratres's own pictures.</li>
+</ul>
+<h2>Updating</h2>
+<p>If you have Ratres from the ThinkOpen Flatpak repository, the new version comes on its own, together with your other apps, or with <code>flatpak update</code>. The new AppImage is on the <a href="{RELEASES}">releases page</a>. Your list in <code>~/.ratres</code> stays untouched.</p>

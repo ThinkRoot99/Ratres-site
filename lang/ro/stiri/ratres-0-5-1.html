@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratres 0.5.1: lista ta, mai bine păzită · Ratres</title>
+<meta name="description" content="O versiune de reparații: o salvare care nu reușește se spune, iar importul, exportul și salvarea lucrează mai atent cu fișierele.">
+<link rel="canonical" href="https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-5-1.html">
+<link rel="alternate" hreflang="en" href="https://ratres.thinkopen.ro/news/ratres-0-5-1.html">
+<link rel="alternate" hreflang="ro" href="https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-5-1.html">
+<link rel="alternate" hreflang="x-default" href="https://ratres.thinkopen.ro/news/ratres-0-5-1.html">
+<link rel="alternate" type="application/rss+xml" title="Știri Ratres" href="../stiri.xml">
+<link rel="icon" href="../../../assets/img/ratres.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0d1a19">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ratres">
+<meta property="og:title" content="Ratres 0.5.1: lista ta, mai bine păzită · Ratres">
+<meta property="og:description" content="O versiune de reparații: o salvare care nu reușește se spune, iar importul, exportul și salvarea lucrează mai atent cu fișierele.">
+<meta property="og:url" content="https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-5-1.html">
+<meta property="og:image" content="https://ratres.thinkopen.ro/assets/img/og-ro.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../assets/fonts/rs-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/fs-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/style.css?v=ea2006ea28">
+<script src="../../../assets/js/main.js?v=01c6a3f4d6" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Ratres 0.5.1: lista ta, mai bine păzită", "description": "O versiune de reparații: o salvare care nu reușește se spune, iar importul, exportul și salvarea lucrează mai atent cu fișierele.", "datePublished": "2026-12-20", "url": "https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-5-1.html", "mainEntityOfPage": "https://ratres.thinkopen.ro/lang/ro/stiri/ratres-0-5-1.html", "image": "https://ratres.thinkopen.ro/assets/img/ro/salvare-719.webp", "inLanguage": "ro", "author": {"@type": "Organization", "name": "ThinkOpen", "url": "https://thinkopen.ro/"}, "publisher": {"@type": "Organization", "name": "ThinkOpen", "url": "https://thinkopen.ro/"}, "about": {"@type": "SoftwareApplication", "name": "Ratres", "url": "https://ratres.thinkopen.ro/"}}</script>
+</head>
+<body>
+<a class="sari" href="#continut">Sari la conținut</a>
+<header class="sus">
+  <div class="w">
+    <a class="logo" href="../"><img src="../../../assets/img/ratres.svg" alt="" width="32" height="32">Ratres</a>
+    <nav aria-label="Principal"><a href="../documentatie.html">Documentație</a><a href="../stiri.html" aria-current="page">Știri</a></nav>
+    <a class="limba" href="../../../news/ratres-0-5-1.html?lang=en" hreflang="en" lang="en">English</a>
+    <a class="pastila" href="../#instalare">Instalează</a>
+  </div>
+</header>
+<main id="continut" class="pagina">
+<p><a class="inapoi" href="../stiri.html">← Toate știrile</a></p>
+<p class="data"><time datetime="2026-12-20">20 decembrie 2026</time></p>
+<h1>Ratres 0.5.1: lista ta, mai bine păzită</h1>
+<p>Versiunea 0.5.1 nu schimbă felul în care folosești Ratres. Repară câteva lucruri care puteau merge prost cu fișierele, rar, dar fără să afli.</p>
+<figure><img src="../../../assets/img/ro/salvare-719.webp" srcset="../../../assets/img/ro/salvare-719.webp 719w, ../../../assets/img/ro/salvare-1438.webp 1438w" sizes="(max-width: 820px) 100vw, 719px" width="719" height="452" alt="Fereastra Ratres cu mesajul „Nu am putut salva lista: nu am voie să scriu în dosarul ei.” jos, deasupra listei" loading="lazy"></figure>
+<h2>O salvare nereușită se spune</h2>
+<p>Dacă lista sau descrierile locațiilor nu se pot salva, de exemplu când discul e plin sau dosarul nu poate fi scris, Ratres îți spune asta printr-un mesaj jos în fereastră. Până acum, schimbările s-ar fi pierdut fără niciun semn.</p>
+<h2>Fișierele, tratate mai atent</h2>
+<ul>
+  <li><strong>Salvarea</strong> scrie lista întreagă pe disc înainte să înlocuiască fișierul vechi. O pană de curent chiar după salvare nu mai poate lăsa în urmă o listă goală.</li>
+  <li><strong>Importul unei liste</strong> (<code>products.json</code>) ia poze doar din dosarul listei, nu și din alte locuri de pe disc.</li>
+  <li><strong>Exportul ZIP</strong> care ar ieși prea mare se oprește cu un mesaj, în loc să scrie o arhivă stricată.</li>
+  <li><strong>Importul unei arhive</strong> nu mai trece pozele printr-un dosar comun din <code>/tmp</code>, ci prin unul de lângă pozele lui Ratres.</li>
+</ul>
+<h2>Actualizarea</h2>
+<p>Dacă ai Ratres din depozitul Flatpak ThinkOpen, versiunea nouă vine singură, odată cu celelalte aplicații, sau cu <code>flatpak update</code>. AppImage-ul nou e pe <a href="https://github.com/ThinkRoot99/Ratres/releases/latest">pagina versiunilor</a>. Lista ta din <code>~/.ratres</code> rămâne neatinsă.</p>
+
+</main>
+<footer>
+  <div class="w">
+    <nav aria-label="Subsol"><a href="../documentatie.html">Documentație</a><a href="../stiri.html">Știri</a><a href="mailto:contact@thinkopen.ro">Contact</a><a href="../confidentialitate.html">Confidențialitate</a><a href="https://github.com/ThinkRoot99/Ratres">Codul sursă</a><a href="../stiri.xml">RSS</a></nav>
+    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Ratres · Un proiect <a href="https://thinkopen.ro/">ThinkOpen</a>.</p>
+    <p>Ratres este un program liber, sub licența GPL-3.0-or-later.</p>
+  </div>
+</footer>
+</body>
+</html>
